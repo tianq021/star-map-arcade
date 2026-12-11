@@ -72,4 +72,5 @@ Windows 常驻还使用 Python 3.8+ 的 pythonw。以下 PowerShell 命令在项
 
 - 每个游戏页的整页背景由 [shared/backdrop.js](shared/backdrop.js) 绘制，素材是 [shared/illustrations.js](shared/illustrations.js) 里与大厅卡片同一份的封面插画。动画跟随「存档与设置 → 动画」，关闭后只保留静止画面。
 - 调试后门由 [shared/debug.js](shared/debug.js) 提供，每个游戏页都有。控制台里可用 `__arcade.info()`、`__arcade.snapshot()`、`__arcade.solution()`、`__arcade.next()`、`__arcade.solve()` 读取当前局面（含答案），`__arcade.help()` 查看全部用法；`solve()` 只对棋盘类玩法生效。
+- 本机调试通道：游戏页每秒（有变化时）把局面 POST 到 `/api/debug/state`，只存在内存里、不写数据库。任何本机进程直接 `GET http://127.0.0.1:4173/api/debug/state`（可加 `?mode=Picture` 过滤）就能读到当前局面、答案和下一步，不需要控制浏览器。
 

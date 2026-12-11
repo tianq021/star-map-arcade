@@ -290,6 +290,59 @@
 
   window.__arcade = api;
   window.arcadeDebug = api;
+
+  // 本机上报告道：每秒（有变化时）把局面 POST 给本机服务，
+  // 这样不用控制浏览器，直接 GET /api/debug/state 就能看到当前局面。
+  function startReporter() {
+    const protocol = get(() => location.protocol) || "";
+    if (protocol !== "http:" && protocol !== "https:") return;
+    if (typeof fetch !== "function" || typeof setInterval !== "function") return;
+    let client = "";
+    try {
+      const store = get(() => sessionStorage);
+      client = store?.getItem("arcade-debug-client") || "";
+      if (!client) {
+        client = (typeof crypto !== "undefined" && crypto.randomUUID) ? crypto.randomUUID() : "session-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+        store?.setItem("arcade-debug-client", client);
+      }
+    } catch { client = "session-" + Date.now().toString(36); }
+    let sent = "";
+    function beat() {
+      let body;
+      try {
+        const data = {
+          client,
+          url: get(() => location.href) || "",
+          sent: Date.now(),
+          info: info(),
+          next: next(),
+          solution: solution()
+        };
+        const runtimeState = R.state();
+        if (runtimeState) data.state = plain(runtimeState, new Set(), 0);
+        const view = R.view();
+        if (view) data.view = plain(view, new Set(), 0);
+        const run = R.run();
+        if (run) data.run = plain(run, new Set(), 0);
+        if (!data.solution) data.answers = answers();
+        body = JSON.stringify(data);
+        if (body.length > 200000) {
+          body = JSON.stringify({ client, url: get(() => location.href) || "", sent: Date.now(), info: info(), next: next(), solution: solution(), note: "局面数据过大，只上报概要" });
+        }
+      } catch { return; }
+      if (body === sent) return;
+      sent = body;
+      try {
+        fetch("/api/debug/state", { method: "POST", headers: { "Content-Type": "application/json" }, body, keepalive: true }).catch(() => {});
+      } catch {}
+    }
+    setInterval(beat, 1000);
+    get(() => document)?.addEventListener("visibilitychange", beat);
+    get(() => addEventListener)?.("pagehide", beat);
+    beat();
+  }
+  startReporter();
+
   try {
     console.info("[星图游艺室] 调试后门已就绪：输入 __arcade.help() 查看用法");
   } catch {}

@@ -66,6 +66,9 @@ function createArcade(databaseFile) {
   const prune = db.prepare(`DELETE FROM backups WHERE client=? AND pinned=0 AND id NOT IN
     (SELECT id FROM backups WHERE client=? AND pinned=0 ORDER BY id DESC LIMIT 12)`);
   const started = new Date().toISOString();
+  // 本机调试通道：游戏页把当前局面 POST 到这里，外部只读 GET 就能看到，
+  // 不需要控制浏览器。只存在内存里，不写数据库、不参与存档。
+  const debugStates = new Map();
 
   function saveBackup(client, profile) {
     if (typeof client !== "string" || !uuid.test(client) || !checkProfile(profile)) throw problem(400, "无效的游戏存档");
@@ -105,6 +108,26 @@ function createArcade(databaseFile) {
       if (route.startsWith("/api/") && req.headers["sec-fetch-site"] === "cross-site") throw problem(403, "请从本机游戏页面操作");
       if (req.method === "GET" && route === "/api/health") {
         return json(200, { service: serviceName, started, games: Object.keys(games).length });
+      }
+      if (route === "/api/debug/state") {
+        if (req.method === "POST") {
+          const data = await readJson(req);
+          if (!data || typeof data.client !== "string" || !/^[0-9a-zA-Z_-]{8,64}$/.test(data.client)) {
+            throw problem(400, "无效的调试会话");
+          }
+          if (JSON.stringify(data).length > 262144) throw problem(413, "调试数据超过 256 KiB");
+          debugStates.set(data.client, { ...data, received: new Date().toISOString() });
+          while (debugStates.size > 40) debugStates.delete(debugStates.keys().next().value);
+          return json(200, { ok: true });
+        }
+        if (req.method === "GET") {
+          const mode = url.searchParams.get("mode");
+          const rows = [...debugStates.values()]
+            .filter(row => !mode || row.info?.mode === mode)
+            .sort((a, b) => Number(b.sent || 0) - Number(a.sent || 0));
+          return json(200, rows);
+        }
+        throw problem(405, "调试通道只支持读和上报");
       }
       if (req.method === "GET" && route === "/api/backups") {
         const rows = db.prepare("SELECT id,client,created,current,points,wins,pinned FROM backups ORDER BY id DESC").all();

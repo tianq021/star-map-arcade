@@ -122,3 +122,36 @@ test("后门能列出答案字段，并保留原始对象引用",()=>{
   assert.deepEqual([...answers.answer],[1,0]);
   assert.equal(api.map.secret.length,3);
 });
+
+test("方格数织：画叉的空格不算错，填错时给出正确动作",()=>{
+  const context=createContext({window:{},console:{info(){}},URL,URLSearchParams,
+    location:new URL("index.html",root),matchMedia:()=>({}),
+    document:{currentScript:{src:new URL("shared/core.js",root).href}}});
+  for (const file of ["shared/catalog.js","shared/core.js","games/nonogram/puzzle.js"]) {
+    runInContext(readFileSync(new URL(file,root),"utf8"),context,{filename:file});
+  }
+  runInContext(`
+    let spec=chartSpec("p1-1");
+    let map=puzzles.Picture.generate(spec);
+    let state={turns:map.target.map(t=>t?1:2),history:[],moves:0,hints:0};
+    let view={won:false};
+    let profile={current:"p1-1",records:{}};
+    let rewardText="";
+    function update(){view=puzzles.Picture.read(map,state.turns);}
+    function save(){}
+    function awardRound(){return "";}
+  `,context);
+  runInContext(debugSource,context,{filename:"shared/debug.js"});
+  const api=runInContext("window.__arcade",context);
+  assert.equal(api.next(),null,"黑格填色、空格画叉都正确时不应再提示");
+  const black=runInContext("map.target.findIndex(Boolean)",context);
+  const blank=runInContext("map.target.findIndex(t=>!t)",context);
+  runInContext(`state.turns[${black}]=0;`,context);
+  const fill=api.next();
+  assert.equal(fill.index,black);
+  assert.equal(fill.action,"填色");
+  runInContext(`state.turns=map.target.map(t=>t?1:2);state.turns[${blank}]=1;`,context);
+  const clear=api.next();
+  assert.equal(clear.index,blank);
+  assert.equal(clear.action,"清空");
+});

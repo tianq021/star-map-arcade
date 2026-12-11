@@ -153,10 +153,13 @@
     if (!board || !spec || !state || !sol || state.turns == null) return null;
     for (let i = 0; i < sol.length; i++) {
       const want = sol[i], have = state.turns[i];
-      const same = spec.mode === "Lights" ? (have % 2) === (want % 2) : have === want;
+      // 方格数织：空格画叉也算「已解决」，只有填色与否才是判定标准
+      const same = spec.mode === "Lights" ? (have % 2) === (want % 2)
+        : spec.mode === "Picture" ? (have === 1) === (want === 1)
+        : have === want;
       if (same) continue;
       const row = Math.floor(i / board.n) + 1, col = i % board.n + 1;
-      const action = spec.mode === "Picture" ? (want === 1 ? "填色" : "画叉") : "调整到 " + want;
+      const action = spec.mode === "Picture" ? (want === 1 ? "填色" : "清空") : "调整到 " + want;
       return { index: i, row, col, current: have, expected: want, action, text: "第 " + row + " 行第 " + col + " 列：" + action };
     }
     return null;

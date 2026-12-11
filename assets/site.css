@@ -1,0 +1,37 @@
+.gameHeader nav,.brand,.homeLink{display:flex;align-items:center;gap:15px}
+.homeLink,.resume,.gameCard{color:inherit;text-decoration:none}.homeLink:hover,.resume:hover{color:var(--gold)}
+.gameHeader h1{font-size:16px;letter-spacing:.04em}.crumb{color:#687d8d}.brand{font-weight:700;font-size:20px;letter-spacing:.1em}
+.homeLink{font-weight:600}.gameHeader .emblem{width:16px;height:16px}.gameHeader .emblem:after{inset:4px}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.home{background:radial-gradient(ellipse at 4% 50%,#182d37 0,transparent 50%),#101a24}
+.lobby{max-width:1230px;margin:0 auto;padding:0 clamp(20px,5.1vw,76px) 46px;position:relative}
+.masthead{min-height:76px}.masthead .quiet{padding:6px 15px}
+.landingTitle{display:flex;align-items:center;justify-content:space-between;gap:30px;margin:clamp(36px,7vh,75px) 0 30px}
+.landingTitle h1{font-family:"DM Serif Text","STZhongsong","SimSun",serif;font-size:clamp(46px,5.6vw,73px);font-weight:500;line-height:1.14;letter-spacing:.035em}
+.resume{display:inline-block;margin-top:9px;font-size:14px;color:var(--aqua)}
+.player{min-width:200px;padding:3px 0 3px 20px;border-left:1px solid #415059}
+.playerRow{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:14px}.playerRow>b{color:var(--gold)}
+#homeXP{color:var(--muted);font:12px Consolas,monospace}.player progress{display:block;width:100%;height:4px;accent-color:var(--gold);margin:9px 0}.playerStats{font-size:13px;color:var(--muted)}.playerStats b{color:var(--text);font-weight:600}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.7vw,24px)}
+.gameCard{--card-accent:#8ee7d6;display:flex;flex-direction:column;min-width:0;border:1px solid #3a505b;border-radius:11px;background:linear-gradient(150deg,#20303d,#162430);overflow:hidden;transition:transform .23s,border-color .23s,box-shadow .23s}
+.lightsCard{--card-accent:#f4c885}.pictureCard{--card-accent:#d3bafa}
+.gameCard:hover,.gameCard:focus-visible{border-color:var(--card-accent);transform:translateY(-4px);box-shadow:0 14px 42px #080f154d}
+.cover{aspect-ratio:1.52;position:relative;overflow:hidden;border-bottom:1px solid #334856;background:#152632}.cover canvas{width:100%;height:100%;display:block}
+.cardCopy{display:flex;flex:1;flex-direction:column;padding:clamp(15px,1.9vw,26px)}.cardCopy h2{margin:0;font-family:"DM Serif Text","STZhongsong","SimSun",serif;font-weight:500;font-size:clamp(25px,2.4vw,35px);line-height:1.3;letter-spacing:.045em}
+.cardCopy p{color:#b0c0c8;font-size:15px;margin:10px 0 24px;line-height:1.7;flex:1}
+.cardFoot{color:var(--card-accent);border-top:1px solid #344652;padding-top:12px;display:flex;align-items:center;justify-content:space-between;font-size:14px}
+.arrow{font-family:"Segoe UI",sans-serif;font-size:20px;line-height:1}.home #dev{display:none}
+@media(max-width:720px){.shelf{grid-template-columns:1fr}.gameCard{display:grid;grid-template-columns:36% 1fr}.cover{height:100%;aspect-ratio:auto;border-bottom:0;border-right:1px solid #334856}.cardCopy{padding:15px}.cardCopy p{font-size:14px;margin:6px 0 12px}.cardFoot{padding-top:6px}.lobby{max-width:560px}.landingTitle{margin:25px 0 20px}.player{min-width:140px;padding-left:13px}.landingTitle h1{font-size:40px}.brand{font-size:17px}.masthead{min-height:60px}.gameHeader nav{gap:8px}.gameHeader .homeLink{gap:8px}}
+@media(max-width:390px){.landingTitle{flex-wrap:wrap;gap:12px}.player{min-width:0;width:100%;border:0;padding:0}.cardCopy h2{font-size:24px}.gameHeader h1{font-size:14px}.gameHeader .quiet{font-size:13px}.resume{font-size:13px}}
+
+.daily{display:flex;align-items:center;gap:16px;border:1px solid #5e5546;border-radius:9px;padding:14px 18px;background:linear-gradient(105deg,#37362f,#25323a 60%,#1b2935)}
+.dailyEmblem{font:44px/1 Georgia,serif;color:var(--gold)}.dailyMeta{display:flex;gap:10px;align-items:baseline;color:#e8c28e}
+.dailyMeta h2{margin:0;font-size:14px;font-weight:600}.dailyMeta time{font:12px Consolas,monospace}
+#dailyName{font-size:20px;display:inline-block;margin-right:12px;letter-spacing:.05em}#dailyState{color:#c5c6bd;font-size:12px}
+.dailyLink{margin-left:auto;white-space:nowrap;border:1px solid #9d805a;border-radius:5px;color:#ffdaa6;text-decoration:none;padding:6px 12px;font-size:14px}.dailyLink:hover{background:#483e32}
+.shelfTools{display:flex;gap:18px;margin:24px 0 13px;border-bottom:1px solid var(--edge)}
+.shelfTools button{border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);padding:3px 1px 8px;font-size:15px}.shelfTools button[aria-pressed=true]{color:var(--text);border-bottom-color:var(--aqua)}
+.cardSlot{position:relative;min-width:0}.cardSlot .gameCard{height:100%}.codeCard{--card-accent:#f4a68f}.routeCard{--card-accent:#96c9f5}
+.favorite{position:absolute;top:9px;right:9px;display:grid;place-items:center;width:34px;height:34px;padding:0;border-radius:50%;border:1px solid #72828b;background:#15232beb;color:#e0e9e8;font:24px/1 "Segoe UI Symbol",sans-serif}
+.favorite[aria-pressed=true]{color:var(--gold);border-color:#a78b62}.favorite:hover{color:var(--gold)}#noFavorites{color:var(--muted);padding:20px 0}
+@media(max-width:720px){.favorite{right:auto;left:6px;top:6px;width:30px;height:30px;font-size:21px}.daily{gap:10px;padding:11px}.dailyEmblem{font-size:32px}#dailyName{font-size:17px}#dailyState{display:block}.dailyLink{padding:5px 8px}.shelfTools{margin-top:17px}}

@@ -1,0 +1,25 @@
+body[data-mode="Code"]{--accent:#f4a68f}
+body[data-mode="Route"]{--accent:#96c9f5}
+.extraGame .copy h2{font-size:clamp(36px,5.2vw,64px)}
+.extraGame .panel{max-width:510px}
+.draft,.palette{display:flex;align-items:center;gap:clamp(5px,1.4vw,10px);flex-wrap:wrap}
+.draft{margin:14px 0 18px;padding:12px;border:1px solid #4a5360;border-radius:8px;background:#111c28}
+.codeChip{--chip:#8295a2;display:inline-grid;place-items:center;flex:none;width:clamp(33px,4.8vw,45px);aspect-ratio:1;border-radius:50%;border:2px solid var(--chip);color:#142129;background:var(--chip);font:700 18px/1 Consolas,monospace}
+.codeChip.empty{color:#8a9da9;border:1px dashed #60707e;background:transparent}
+.palette .codeChip{box-shadow:inset 0 0 0 3px #263543;transition:transform .15s}.palette .codeChip:hover:enabled{transform:translateY(-3px)}
+.reveals{color:var(--gold);font-size:14px;margin-top:10px}.minor{font-size:14px;font-weight:600;color:var(--muted);margin:17px 0 5px}
+.guessLog{border-block:1px solid var(--edge);padding:2px 0;margin:0;max-height:210px;min-height:45px;overflow:auto;scrollbar-width:thin}
+.guessLog:empty:after{content:"提交后可在这里对照反馈";color:var(--muted);font-size:13px;line-height:40px}
+.guessLog li{display:flex;align-items:center;gap:4px;min-height:40px;padding:3px 0}.guessLog li+li{border-top:1px solid #344452}
+.guessLog small{min-width:2em;color:var(--muted);font:12px Consolas,monospace}
+.guessLog .codeChip{width:23px;font-size:13px}.guessLog li>span:last-child{margin-left:auto;color:#dce5eb;font-size:13px;white-space:nowrap}
+.routeBoard{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:3px}
+.routeCell{aspect-ratio:1;min-width:0;position:relative;display:grid;place-content:center;justify-items:center;border:1px solid #3b505f;border-radius:5px;background:#152330;padding:0;color:#bdcbd5}
+.routeCell:disabled{opacity:1}.routeCell b{font:700 clamp(10px,2.1vw,17px)/1.1 Consolas,monospace}.routeCell span{font:clamp(13px,2.6vw,24px)/1.05 "Segoe UI Symbol",sans-serif}
+.routeCell.anchor b{color:#ffd699}.routeCell.used{background:#213b49;border-color:#4e7587}
+.routeCell.current{color:#eef9ff;border:2px solid #a5daff;background:#2d5166}.routeCell.current:before{content:"◆";position:absolute;top:3%;left:6%;font-size:9px}
+.routeCell.candidate{border:1px dashed #a4d9ff;color:#d9f1ff;background:#233848}
+.routeCell.candidate:hover,.routeCell.candidate:focus-visible{background:#344e60}
+.routeKey{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;font-size:12px;color:#b4c9d6;margin-top:8px}
+.routeKey span:last-child{color:var(--gold)}
+@media(max-width:400px){.guessLog .codeChip{width:19px;font-size:12px}.guessLog li{gap:3px}.guessLog li>span:last-child{font-size:12px}.extraGame .actions{gap:5px}}

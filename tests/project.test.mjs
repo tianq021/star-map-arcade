@@ -37,7 +37,7 @@ test("all pages live beside the lobby and load their own module assets", () => {
   const legacyNames = {
     Circuit: "接通星图", Lights: "十字翻灯", Picture: "方格数织", Code: "色码破译", Route: "数字连线"
   };
-  const pageNames = ["index.html", ...Object.values(games).map(game => game.page)];
+  const pageNames = ["index.html", "后台.html", ...Object.values(games).map(game => game.page)];
   assert.deepEqual(readdirSync(root).filter(name => name.endsWith(".html")).sort(), pageNames.slice().sort());
   const moduleFiles = readdirSync(new URL("games/", root), { recursive: true });
   assert.ok(moduleFiles.every(name => !name.endsWith(".html")));

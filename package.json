@@ -4,10 +4,11 @@
   "private": true,
   "description": "离线 HTML 烧脑游戏合集，包含共享大厅、进度和每日挑战。",
   "scripts": {
-    "dev": "python -m http.server 4173 --bind 127.0.0.1",
-    "test": "node --test"
+    "dev": "node server/server.cjs --dev",
+    "test": "node --test",
+    "start": "node server/server.cjs"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22.13.0"
   }
 }

@@ -4,16 +4,30 @@
 
 ## 运行
 
-双击根目录的 [index.html](index.html) 进入游戏大厅。离线游玩无需安装依赖或构建。
+本机服务随当前 Windows 用户登录自动启动。可以通过[游戏大厅](http://127.0.0.1:4173/)游玩，在[管理后台](http://127.0.0.1:4173/admin)查看服务状态、下载和恢复存档。关闭浏览器后，服务继续运行。
 
-开发时可在项目根目录运行以下命令。预览使用 Python 3，测试使用 Node.js 20 或更高版本，两个命令都可以直接运行。
+服务版在浏览器中即时保存，并自动将备份写入本机 SQLite。每个浏览器保留最近 12 份自动备份，点「保留」的备份单独保存。后台「恢复」会将选中的进度载入当前浏览器。首次从离线版迁移时，在原来的 [index.html](index.html) 导出 JSON，再到本机大厅「存档与设置」导入。双击 HTML 仍可离线游玩。
+
+### 开发与 Windows 常驻
+
+开发预览和测试使用 Node.js 22.13 或更高版本。`npm run dev` 默认使用 4174 端口和独立的 development 数据目录，可与常驻服务同时运行。开发时可用环境变量 `ARCADE_PORT` 和 `ARCADE_DATA_DIR` 指定其他端口及数据目录。
 
 ```sh
 npm run dev
 npm test
 ```
 
-预览地址为 [http://127.0.0.1:4173](http://127.0.0.1:4173/)。浏览器按来源保存进度。要在双击打开的版本与本地预览之间转移进度，请在大厅「存档与设置」导出 JSON，再到另一边导入。
+Windows 常驻还使用 Python 3.8+ 的 pythonw。以下 PowerShell 命令在项目根目录运行。
+
+```powershell
+.\windows\service.ps1 install
+.\windows\service.ps1 status
+.\windows\service.ps1 stop
+.\windows\service.ps1 start
+.\windows\service.ps1 uninstall
+```
+
+安装脚本在当前用户的 Windows「启动」文件夹注册「星图游艺室服务」，并立即启动。Node 意外退出后，后台进程会重新启动它。数据库和日志位于 `%LOCALAPPDATA%\StarMapArcade`。卸载会移除登录启动项并停止服务，数据库可在下次安装时继续使用。
 
 ## 目录
 
@@ -26,6 +40,7 @@ npm test
 | [色码破译.html](色码破译.html)、[games/codebreaker/](games/codebreaker/) | 色码破译 |
 | [数字连线.html](数字连线.html)、[games/number-route/](games/number-route/) | 数字连线 |
 | [shared/](shared/) | 游戏目录、关卡编号、界面公共部分、存档与计分 |
+| [后台.html](后台.html)、[admin/](admin/)、[server/](server/) | 本机管理页面、存档 API 和 SQLite 后端 |
 | [tests/](tests/) | 模块路径、页面资源、旧书签和历史图号的回归测试 |
 
 大厅与五个独立游戏页面集中在项目根目录。可以双击大厅选择游戏，也可以直接打开某个中文 HTML 文件。每个游戏模块中的 `puzzle.js` 定义规则，`view.js` 负责界面行为，`game.css` 管理专属样式。
@@ -34,7 +49,7 @@ npm test
 
 1. 在根目录创建新游戏的 HTML 页面，在 `games/` 创建对应的模块目录。棋盘类游戏可以参考 [十字翻灯](games/lights/)，自定义交互可以参考 [色码破译](games/codebreaker/)。
 2. 在 [shared/catalog.js](shared/catalog.js) 注册模式 ID、HTML 文件名、模块目录名、文案和起始图号。新增模式使用独立的小写字母图号前缀和种子标识。旧模式的这些值决定已有存档还原出的题目。
-3. 按玩法在 [shared/profile.js](shared/profile.js) 接入局面校验。棋盘操作和通关结算可复用 [grid-play.js](shared/grid-play.js) 或 [round-play.js](shared/round-play.js)。
+3. 按玩法在 [shared/catalog.js](shared/catalog.js) 接入前后端共用的局面校验。棋盘操作和通关结算可复用 [grid-play.js](shared/grid-play.js) 或 [round-play.js](shared/round-play.js)。
 4. 在 [lobby/covers.js](lobby/covers.js) 注册封面。要加入每日轮换，在 [lobby/lobby.js](lobby/lobby.js) 更新轮换表。
 5. 运行 `npm test`，再从大厅进入新游戏，验证操作、刷新续玩和返回大厅。
 

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a24"><title>管理后台 · 星图游艺室</title>
+<link rel="stylesheet" href="shared/styles/base.css"><link rel="stylesheet" href="shared/styles/site.css"><link rel="stylesheet" href="admin/admin.css">
+</head><body class="home"><main class="lobby admin">
+<header class="masthead"><a href="index.html" class="homeLink"><span class="emblem" aria-hidden="true"></span>游戏大厅</a><button id="refresh" class="quiet">刷新</button></header>
+<h1>管理后台</h1>
+<section class="serviceStats" aria-label="服务状态">
+  <div><span>本机服务</span><strong id="online">连接中</strong></div>
+  <div><span>本次启动</span><strong id="started">—</strong></div>
+  <div><span>可玩游戏</span><strong id="gameCount">—</strong></div>
+</section>
+<div class="backupHeading"><h2>游戏存档</h2><label><input type="checkbox" id="pinnedOnly"> 仅看已保留</label></div>
+<p>每个浏览器自动保存最近 12 份进度。点「保留」可以长期留存，点「恢复」会将所选进度载入当前浏览器。</p>
+<p id="adminNotice" role="status"></p>
+<div class="tableWrap"><table><thead><tr><th>备份时间</th><th>游戏</th><th>成绩</th><th>操作</th></tr></thead><tbody id="backups"></tbody></table></div>
+<p id="empty" hidden></p>
+</main><script src="shared/catalog.js"></script><script src="shared/core.js"></script><script src="games/circuit/puzzle.js"></script><script src="shared/profile.js"></script><script src="shared/backup-client.js"></script><script src="admin/admin.js"></script></body></html>

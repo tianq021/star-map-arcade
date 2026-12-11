@@ -1,0 +1,10 @@
+.admin h1{font:500 clamp(38px,5vw,62px)/1.2 "DM Serif Text","STZhongsong","SimSun",serif;margin:40px 0 22px}
+.serviceStats{display:flex;flex-wrap:wrap;gap:32px;padding:18px 0;border-block:1px solid var(--edge)}
+.serviceStats div{display:grid;gap:5px;min-width:105px}.serviceStats span,.admin p,.backupHeading label,.admin td small{color:var(--muted);font-size:14px}
+.serviceStats strong{font-size:18px}.serviceStats #online{color:var(--aqua)}
+.backupHeading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:32px}
+.backupHeading h2{margin:0}.admin #adminNotice{color:var(--gold)}.admin #adminNotice:empty{display:none}
+.tableWrap{overflow:auto}.admin table{width:100%;border-collapse:collapse;text-align:left}.admin th,.admin td{padding:12px 8px;border-bottom:1px solid var(--edge);white-space:nowrap}
+.admin th{font-weight:500;color:var(--aqua)}.admin td small{display:block;font-size:12px}
+.backupActions{display:flex;gap:8px;align-items:center}.backupActions .quiet{font-size:13px;padding:4px 9px}.backupActions a{color:var(--aqua)}
+@media(max-width:600px){.serviceStats{gap:14px}.serviceStats div{min-width:80px}.serviceStats strong{font-size:15px}.admin h1{margin:25px 0 15px}.admin table{font-size:13px}}

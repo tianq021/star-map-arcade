@@ -2,7 +2,7 @@
 document.body.insertAdjacentHTML("beforeend", `<dialog id="rules"><h2>玩法与存档</h2><p id="modeRules"></p><p>方向键移动，空格或回车操作。数织可按 X 画叉，也可在棋盘上方切换工具。</p>
 <h3>得分与进阶</h3><p id="scoringRules">首通每格得 1 经验，每 40 经验升一级。每格保底 10 分，剩余步数预算每步奖 5 分，每次提示扣 10 奖励分。步数预算是格数的两倍。每张图只累计最高分，重玩可刷新纪录。</p>
 <p>无尽漫游在 1、2、4、7 级开放四个星域。星域与图号相同，棋盘也相同。</p>
-<h3>存档</h3><p>进度自动保存在这个浏览器。可导入旧网页版或桌面版导出的 JSON，换设备前可导出备份。</p>
+<h3>存档</h3><p id="serverBackupStatus" role="status" hidden></p><p>进度自动保存在这个浏览器。可导入旧网页版或桌面版导出的 JSON，换设备前可导出备份。</p>
 <label class="motionField">动画<select id="motion"><option value="system">跟随系统</option><option value="on">开启</option><option value="off">关闭</option></select></label>
 <div class="backups"><button class="quiet" id="exportSave">导出存档</button><button class="quiet" id="importSave">导入存档</button><input type="file" id="saveFile" accept=".json,application/json" hidden></div><small id="importResult" role="status"></small>
 <details id="dev"><summary>本地调试</summary><p><a id="trial" target="_blank" rel="noopener" style="color:var(--aqua)">打开本局的全星域试玩窗口</a></p><button class="quiet" id="inspect">查看本局诊断</button><textarea id="diag" aria-label="本局诊断 JSON" readonly hidden></textarea></details>

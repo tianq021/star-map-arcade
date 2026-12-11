@@ -35,3 +35,5 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 .favorite{position:absolute;top:9px;right:9px;display:grid;place-items:center;width:34px;height:34px;padding:0;border-radius:50%;border:1px solid #72828b;background:#15232beb;color:#e0e9e8;font:24px/1 "Segoe UI Symbol",sans-serif}
 .favorite[aria-pressed=true]{color:var(--gold);border-color:#a78b62}.favorite:hover{color:var(--gold)}#noFavorites{color:var(--muted);padding:20px 0}
 @media(max-width:720px){.favorite{right:auto;left:6px;top:6px;width:30px;height:30px;font-size:21px}.daily{gap:10px;padding:11px}.dailyEmblem{font-size:32px}#dailyName{font-size:17px}#dailyState{display:block}.dailyLink{padding:5px 8px}.shelfTools{margin-top:17px}}
+
+.lobbyNav{display:flex;align-items:center;gap:8px}.lobbyNav a{color:var(--aqua);text-decoration:none;font-size:14px}

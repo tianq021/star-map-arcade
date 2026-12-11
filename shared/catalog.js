@@ -24,8 +24,78 @@ const games = {
   }
 };
 
-const projectRoot = new URL("../", document.currentScript.src);
 const modesByPrefix = new Map(Object.entries(games).map(([mode, game]) => [game.prefix, mode]));
-function gamePage(mode) {
-  return new URL(games[mode].page, projectRoot);
+
+const maxChart=2147483647;
+const levels=[
+  {name:"初航",n:3,seed:129,twists:3},
+  {name:"回声",n:4,seed:702,twists:8},
+  {name:"远潮",n:5,seed:211,twists:16}
+];
+const sectors=[
+  {name:"双岸",n:4,level:1,regions:2,locks:0},
+  {name:"锚地",n:5,level:2,regions:2,locks:3},
+  {name:"折光",n:6,level:4,regions:3,locks:3},
+  {name:"深空",n:8,level:7,regions:3,locks:8}
+];
+function chartKey(sector,id,mode="Circuit"){return games[mode].prefix+(sector+1)+"-"+id;}
+function chartSpec(key){
+  if(typeof key!=="string")return null;
+  if(/^c[0-2]$/.test(key)){
+    const index=Number(key[1]);return {...levels[index],index,mode:"Circuit"};
+  }
+  const match=/^([a-z]?)([1-4])-([1-9]\d{0,9})$/.exec(key);
+  if(!match||Number(match[3])>maxChart)return null;
+  const sector=Number(match[2])-1,id=Number(match[3]),cfg=sectors[sector];
+  let seed=(Math.imul(id,0x85ebca6b)^Math.imul(sector+1,0x27d4eb2d))>>>0;
+  const mode=modesByPrefix.get(match[1]);
+  if(!mode)return null;
+  const tag=games[mode].seedTag;
+  seed=(Math.imul(seed^(seed>>>16),0xc2b2ae35)^Math.imul(tag,0x91e10da5))>>>0;
+  return {...cfg,sector,id,seed,mode,twists:Math.ceil(cfg.n**2*.55)};
 }
+
+function codeRules(n){return {width:n===4?3:n===8?5:4,colors:Math.min(n,6)};}
+function validState(value,n,mode="Circuit"){
+  const integer=x=>Number.isSafeInteger(x)&&x>=0;
+  if(!value||!integer(value.moves)||!integer(value.hints??0))return false;
+  if(mode==="Code"){
+    const {width,colors}=codeRules(n);
+    const symbols=a=>Array.isArray(a)&&a.every(x=>integer(x)&&x<colors);
+    return Array.isArray(value.guesses)&&value.guesses.length===value.moves&&
+      value.guesses.every(g=>symbols(g)&&g.length===width)&&symbols(value.draft)&&
+      value.draft.length<=width&&(value.hints??0)<=width;
+  }
+  if(mode==="Route"){
+    const path=value.path;
+    return Array.isArray(path)&&path.length>0&&path.length<=n*n&&new Set(path).size===path.length&&
+      path.every(x=>integer(x)&&x<n*n)&&value.moves>=path.length-1;
+  }
+  if(!Array.isArray(value.turns)||value.turns.length!==n*n||
+    !value.turns.every(integer)||!integer(value.moves)||!integer(value.hints??0)||
+    !Array.isArray(value.history)||value.history.length>Math.min(256,value.moves))return false;
+  if(mode==="Picture")return value.turns.every(x=>x<=2)&&value.history.every(i=>integer(i)&&i<3*n*n);
+  const remaining=[...value.turns];
+  for(const i of value.history){
+    if(!integer(i)||i>=n*n||remaining[i]===0)return false;
+    remaining[i]--;
+  }
+  return true;
+}
+function checkProfile(data){
+  if(![2,3,4].includes(data?.version)||!chartSpec(data.current)||chartSpec(data.roam)?.mode!=="Circuit"||chartSpec(data.roam).sector===undefined)return false;
+  if(data.favorites!=null&&(!Array.isArray(data.favorites)||data.favorites.length>Object.keys(games).length||
+    !data.favorites.every(m=>Object.hasOwn(games,m))||new Set(data.favorites).size!==data.favorites.length))return false;
+  if(data.last!=null&&(typeof data.last!=="object"||Array.isArray(data.last)||Object.entries(data.last).some(([m,k])=>chartSpec(k)?.mode!==m)))return false;
+  for(const field of ["sessions","records"]){
+    if(!data[field]||typeof data[field]!=="object"||Array.isArray(data[field]))return false;
+    for(const [key,value] of Object.entries(data[field])){
+      const spec=chartSpec(key);if(!spec)return false;
+      if(field==="sessions"&&!validState(value,spec.n,spec.mode))return false;
+      if(field==="records"&&(!Number.isInteger(value)||value<10*spec.n**2||value>20*spec.n**2))return false;
+    }
+  }
+  return true;
+}
+
+if(typeof module!=="undefined"&&module.exports)module.exports={games,chartSpec,checkProfile};

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, statSync } from "node:fs";
+import { readFileSync, readdirSync, statSync } from "node:fs";
 import { runInContext, createContext } from "node:vm";
 
 const root = new URL("../", import.meta.url);
@@ -13,15 +13,15 @@ function runtime(base = root, page = "index.html") {
   for (const file of ["shared/catalog.js", "shared/core.js"]) {
     runInContext(read(new URL(file, root)), context, { filename: file });
   }
-  return runInContext("({ games, gamePage, gameURL, chartSpec, chartKey })", context);
+  return runInContext("({ games, gamePage, gameURL, chartSpec, chartKey, routeParam, sandbox })", context);
 }
 
-test("games resolve from the lobby and nested pages under file and HTTP", () => {
+test("games resolve from the lobby and game pages under file and HTTP", () => {
   for (const base of [root, new URL("http://localhost:4173/arcade/")]) {
-    for (const page of ["index.html", "games/lights/index.html"]) {
+    for (const page of ["index.html", "十字翻灯.html"]) {
       const { games, gamePage, gameURL } = runtime(base, page);
       for (const [mode, game] of Object.entries(games)) {
-        const expected = new URL("games/" + game.folder + "/index.html", base).href;
+        const expected = new URL(game.page, base).href;
         assert.equal(gamePage(mode).href, expected);
         for (const trial of [false, true]) {
           const link = gameURL(game.firstChart, trial);
@@ -32,26 +32,26 @@ test("games resolve from the lobby and nested pages under file and HTTP", () => 
   }
 });
 
-test("the catalog entries, their assets and the original bookmarks exist", () => {
+test("all pages live beside the lobby and load their own module assets", () => {
   const { games } = runtime();
   const legacyNames = {
     Circuit: "接通星图", Lights: "十字翻灯", Picture: "方格数织", Code: "色码破译", Route: "数字连线"
   };
-  const pages = [new URL("index.html", root)];
+  const pageNames = ["index.html", ...Object.values(games).map(game => game.page)];
+  assert.deepEqual(readdirSync(root).filter(name => name.endsWith(".html")).sort(), pageNames.slice().sort());
+  const moduleFiles = readdirSync(new URL("games/", root), { recursive: true });
+  assert.ok(moduleFiles.every(name => !name.endsWith(".html")));
   for (const [mode, game] of Object.entries(games)) {
-    const page = new URL("games/" + game.folder + "/index.html", root);
+    const page = new URL(game.page, root);
     const html = read(page);
     assert.ok(html.includes('data-mode="' + mode + '"'));
-    for (const asset of ["puzzle.js", "view.js", "game.css"]) assert.ok(html.includes('="' + asset + '"'));
-    pages.push(page);
-    if (legacyNames[mode]) {
-      const old = new URL(legacyNames[mode] + ".html", root);
-      const target = read(old).match(/<a href="([^"]+)"/)[1];
-      assert.equal(new URL(target, old).href, page.href);
-      pages.push(old);
+    for (const asset of ["puzzle.js", "view.js", "game.css"]) {
+      assert.ok(html.includes('="games/' + game.folder + '/' + asset + '"'));
     }
+    if (legacyNames[mode]) assert.equal(game.page, legacyNames[mode] + ".html");
   }
-  for (const page of pages) {
+  for (const name of pageNames) {
+    const page = new URL(name, root);
     for (const [, ref] of read(page).matchAll(/(?:src|href)="([^"]+)"/g)) {
       assert.ok(statSync(new URL(ref, page)).isFile(), page.pathname + " → " + ref);
     }
@@ -74,13 +74,9 @@ test("chart IDs from existing saves keep their historical seeds", () => {
   }
 });
 
-test("legacy links preserve both the query string and the fragment", () => {
-  const old = new URL("十字翻灯.html?chart=f1-22#sandbox=f4-83", root);
-  const entry = new URL("games/lights/index.html", root);
-  let destination;
-  runInContext(read(new URL("shared/legacy-link.js", root)), createContext({
-    URL, document: { querySelector: () => ({ href: entry.href }) },
-    location: { search: old.search, hash: old.hash, replace(url) { destination = url; } }
-  }));
-  assert.equal(destination, entry.href + old.search + old.hash);
+test("Chinese bookmarks open their original chart or sandbox", () => {
+  const { routeParam, sandbox } = runtime(root, "十字翻灯.html?chart=f1-22#sandbox=f4-83");
+  assert.equal(routeParam("chart"), "f1-22");
+  assert.equal(routeParam("sandbox"), "f4-83");
+  assert.equal(sandbox, true);
 });

@@ -48,7 +48,7 @@ Windows 常驻还使用 Python 3.8+ 的 pythonw。以下 PowerShell 命令在项
 | [点灯.html](pages/点灯.html)、[games/akari/](games/akari/) | 点灯 |
 | [激光反射.html](pages/激光反射.html)、[games/laser/](games/laser/) | 激光反射 |
 | [接通星图.html](pages/接通星图.html)、[games/circuit/](games/circuit/) | 星图接线 |
-| [十字翻灯.html](pages/十字翻灯.html)、[games/lights/](games/lights/) | 十字翻灯 |
+| [十字翻灯.html](pages/十字翻灯.html)、[games/lights/](games/lights/) | 一盏灯牵动四邻，全部熄灭或全部点亮都算过关 |
 | [方格数织.html](pages/方格数织.html)、[games/nonogram/](games/nonogram/) | 方格数织 |
 | [色码破译.html](pages/色码破译.html)、[games/codebreaker/](games/codebreaker/) | 色码破译 |
 | [数字连线.html](pages/数字连线.html)、[games/number-route/](games/number-route/) | 数字连线 |

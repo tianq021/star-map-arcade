@@ -1,10 +1,10 @@
 "use strict";
 const gridView={
-  guide:()=>"点击一盏灯，它和上下左右的邻灯会一起翻面。让所有灯熄灭。",
-  success:"灯已全部熄灭。",
-  metricLabel:"剩余亮灯",
+  guide:()=>"点击一盏灯，它和上下左右的邻灯会一起翻面。让所有灯熄灭——或者反过来，把整片灯阵全部点亮，也算过关。",
+  get success(){return view.allOn?"整片灯阵全亮了，这也算过关。":"灯已全部熄灭。";},
+  metricLabel:"亮灯",
   hintVerb:()=>"翻动",
-  diagnostics:()=>({lamps:view.lamps}),
+  diagnostics:()=>({lamps:view.lamps,lit:view.lit,allOn:view.allOn,allOff:view.allOff}),
   buildTile(tile,i){
     const coin=span("coin");coin.append(span("lamp"),span("lamp on"));tile.append(coin);
   },
@@ -15,6 +15,6 @@ const gridView={
   },
   meter(){
     const max=map.n**2,on=view.lamps.filter(Boolean).length;
-    return {value:max-on,max,display:on+" / "+max};
+    return {value:on,max,display:on+" / "+max};
   }
 };

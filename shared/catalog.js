@@ -68,7 +68,7 @@ const games = {
   },
   Lights: {
     name: "十字翻灯", page: "pages/十字翻灯.html", folder: "lights", prefix: "f", seedTag: 1, firstChart: "f1-1",
-    cardClass: "lightsCard", description: "一盏灯会牵动四个邻居。找出让整片灯阵熄灭的点击顺序。"
+    cardClass: "lightsCard", description: "一盏灯会牵动四个邻居。把整片灯阵熄灭，或者全部点亮，都算通关。"
   },
   Picture: {
     name: "方格数织", page: "pages/方格数织.html", folder: "nonogram", prefix: "p", seedTag: 2, firstChart: "p1-1",

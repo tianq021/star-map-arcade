@@ -40,9 +40,9 @@ function circuitCover(ctx,t){
   }
   polygon(ctx,[[0,-10],[10,0],[0,10],[-10,0]],"#f4c57b");
 }
-const lightPresses=[5,10,6,9];
+const coverPresses=[5,10,6,9];
 const lightStates=[[1,4,5,7,10,13]];
-for(const cell of [...lightPresses,...lightPresses]){
+for(const cell of [...coverPresses,...coverPresses]){
   const previous=lightStates[lightStates.length-1];
   lightStates.push(Array.from({length:16},(_,i)=>i).filter(i=>{
     const distance=Math.abs(i%4-cell%4)+Math.abs(Math.floor(i/4)-Math.floor(cell/4));
@@ -50,7 +50,7 @@ for(const cell of [...lightPresses,...lightPresses]){
   }));
 }
 function lightsCover(ctx,t){
-  const phase=(t+.35)%8,step=Math.floor(phase),f=phase-step,pressed=lightPresses[step%4];
+  const phase=(t+.35)%8,step=Math.floor(phase),f=phase-step,pressed=coverPresses[step%4];
   for(let r=0;r<4;r++)for(let c=0;c<4;c++){
     const i=4*r+c,x=(c-r)*25,y=(c+r-3)*13;
     const before=lightStates[step].includes(i),after=lightStates[step+1].includes(i);

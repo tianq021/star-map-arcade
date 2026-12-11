@@ -1,0 +1,17 @@
+body[data-mode="Picture"]{--accent:#d2b7ff}
+.inkmark{position:absolute;inset:12%;border-radius:10%;background:#ceaff5;box-shadow:inset 0 1px 0 #f2e3ff;transform:scale(0);transition:transform .26s var(--ease)}
+.painted .inkmark{transform:scale(1)}
+.crossed .inkmark{inset:30%;background:transparent;box-shadow:none;transform:scale(1)}
+.crossed .inkmark:before,.crossed .inkmark:after{content:"";position:absolute;top:48%;left:0;width:100%;height:2px;background:#a99bb9;transform:rotate(45deg)}
+.crossed .inkmark:after{transform:rotate(-45deg)}
+.puzzleFrame.picture{--gutter:clamp(56px,8vw,68px);display:grid;grid-template-columns:var(--gutter) minmax(0,1fr);grid-template-rows:auto auto;align-items:stretch}
+#rowClues .clue{white-space:nowrap}
+.picture .board{grid-column:2;grid-row:2}
+.picture #rowClues{grid-column:1;grid-row:2;display:grid;grid-template-rows:repeat(var(--n),1fr)}
+.picture #colClues{grid-column:2;grid-row:1;display:grid;grid-template-columns:repeat(var(--n),1fr)}
+.clue{display:flex;align-items:center;justify-content:flex-end;color:#e1d7eb;font:600 clamp(11px,1.3vw,15px)/1.12 Consolas,monospace;padding-right:6px}
+#colClues .clue{white-space:pre;align-items:flex-end;justify-content:center;padding:0 0 6px;text-align:center}
+.clue.satisfied{color:#83c9ba}
+.paintTools{display:flex;gap:6px;margin:0 0 9px;justify-content:flex-end}
+.paintTools button{font-size:13px}
+.paintTools [aria-pressed=true]{border-color:var(--accent);color:var(--accent)}

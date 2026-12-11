@@ -7,7 +7,6 @@ const levels=[
 const $=id=>document.getElementById(id);
 const directions=["上","右","下","左"];
 const oldKey="star-route.puzzle.v1",storageKey="star-route.puzzle.v3",maxChart=2147483647;
-const defaults={Circuit:"c0",Lights:"f1-1",Picture:"p1-1",Code:"m1-1",Route:"r1-1"};
 function routeParam(name){
   return new URLSearchParams(location.hash.slice(1)).get(name)??new URL(location.href).searchParams.get(name);
 }
@@ -29,32 +28,27 @@ function neighbor(index,dir,n){
   if(dir===2)return index+n<n*n?index+n:-1;
   return index%n?index-1:-1;
 }
-function chartKey(sector,id,mode="Circuit"){return ({Circuit:"",Lights:"f",Picture:"p",Code:"m",Route:"r"})[mode]+(sector+1)+"-"+id;}
+function chartKey(sector,id,mode="Circuit"){return games[mode].prefix+(sector+1)+"-"+id;}
 function chartSpec(key){
   if(typeof key!=="string")return null;
   if(/^c[0-2]$/.test(key)){
     const index=Number(key[1]);return {...levels[index],index,mode:"Circuit"};
   }
-  const match=/^([fpmr]?)([1-4])-([1-9]\d{0,9})$/.exec(key);
+  const match=/^([a-z]?)([1-4])-([1-9]\d{0,9})$/.exec(key);
   if(!match||Number(match[3])>maxChart)return null;
   const sector=Number(match[2])-1,id=Number(match[3]),cfg=sectors[sector];
   let seed=(Math.imul(id,0x85ebca6b)^Math.imul(sector+1,0x27d4eb2d))>>>0;
-  const tag=["","f","p","m","r"].indexOf(match[1]);
+  const mode=modesByPrefix.get(match[1]);
+  if(!mode)return null;
+  const tag=games[mode].seedTag;
   seed=(Math.imul(seed^(seed>>>16),0xc2b2ae35)^Math.imul(tag,0x91e10da5))>>>0;
-  return {...cfg,sector,id,seed,mode:["Circuit","Lights","Picture","Code","Route"][tag],twists:Math.ceil(cfg.n**2*.55)};
+  return {...cfg,sector,id,seed,mode,twists:Math.ceil(cfg.n**2*.55)};
 }
 
-const games = {
-  Circuit: {name:"星图接线",page:"接通星图.html"},
-  Lights: {name:"十字翻灯",page:"十字翻灯.html"},
-  Picture: {name:"方格数织",page:"方格数织.html"},
-  Code: {name:"色码破译",page:"色码破译.html"},
-  Route: {name:"数字连线",page:"数字连线.html"}
-};
 const puzzles = Object.create(null);
 function gameURL(key, trial=false){
   const s=chartSpec(key);
-  const url=new URL(games[s.mode].page,location.href);
+  const url=gamePage(s.mode);
   url.hash=new URLSearchParams({[trial?"sandbox":"chart"]:key}).toString();
   return url.href;
 }

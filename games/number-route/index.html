@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101a24">
+<title>数字连线 · 星图游艺室</title>
+<link rel="stylesheet" href="../../shared/styles/base.css">
+<link rel="stylesheet" href="../../shared/styles/site.css">
+<link rel="stylesheet" href="game.css">
+</head>
+<body class="extraGame" data-mode="Route"><main class="wrap">
+<header class="gameHeader"><nav aria-label="当前位置"><a class="homeLink" href="../../index.html"><span class="emblem" aria-hidden="true"></span>游戏大厅</a><span class="crumb">/</span><h1>数字连线</h1></nav><button type="button" id="help" class="quiet">玩法与存档</button></header>
+<div class="layout"><section class="copy"><h2 id="name"></h2><p class="guide" id="guide"></p>
+<form id="chartForm" class="roam"><label>星域<select id="sector"></select></label><label>图号<input id="chartId" type="number" min="1" max="2147483647" step="1" required></label><button class="quiet">进入</button></form>
+<section class="pilot" aria-label="玩家进度"><div class="row"><b id="rank"></b><span id="total"></span></div><progress id="xpBar" value="0" max="40" aria-label="本级经验"></progress><small id="xpText"></small></section><small id="saveWarning" role="status"></small></section>
+<section class="panel" aria-label="数字连线"><div class="readout"><span>已连数字</span><strong id="count"></strong></div>
+    <div class="meter"><i id="fill"></i></div>
+    <div class="routeBoard" id="routeBoard" role="group" aria-label="数字连线棋盘"></div>
+    <div class="routeKey"><span>◆ 当前</span><span>虚线框可选</span><span>金色数字为锚点</span></div>
+<div class="actions"><button class="quiet" id="undo">退一步</button><button class="quiet" id="hint">提示</button><button class="quiet" id="reset">重来</button><span class="moves" id="moves"></span></div>
+<div class="notice" id="notice" role="status"></div><small id="personal"></small></section></div></main>
+<script src="../../shared/catalog.js"></script>
+<script src="../../shared/core.js"></script>
+<script src="../circuit/puzzle.js"></script>
+<script src="puzzle.js"></script>
+<script src="../../shared/profile.js"></script>
+<script src="../../shared/settings.js"></script>
+<script src="view.js"></script>
+<script src="../../shared/round-play.js"></script>
+</body></html>

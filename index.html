@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101a24">
 <title>游戏大厅 · 星图游艺室</title>
-<link rel="stylesheet" href="assets/game.css">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="shared/styles/base.css">
+<link rel="stylesheet" href="shared/styles/site.css">
 </head>
 <body class="home"><main class="lobby">
 <header class="masthead">
@@ -27,43 +27,26 @@
 </section>
 <div class="shelfTools" role="group" aria-label="筛选游戏"><button id="allGames" aria-pressed="true">全部游戏</button><button id="favGames" aria-pressed="false">我的收藏</button></div>
 <section class="shelf" aria-label="选择游戏">
-<article class="cardSlot"><a class="gameCard codeCard" data-game="Code" href="色码破译.html">
-    <div class="cover"><canvas aria-hidden="true"></canvas></div>
-    <div class="cardCopy"><h2>色码破译</h2><p>对照每次猜测的正位与错位提示，推断藏起来的颜色序列。</p>
-      <div class="cardFoot"><span class="cardAction">开始游戏</span><span class="arrow" aria-hidden="true">→</span></div></div>
-  </a>
-  <button type="button" class="favorite" data-favorite="Code" aria-label="收藏色码破译" aria-pressed="false"><span aria-hidden="true">☆</span></button></article>
-<article class="cardSlot"><a class="gameCard routeCard" data-game="Route" href="数字连线.html">
-    <div class="cover"><canvas aria-hidden="true"></canvas></div>
-    <div class="cardCopy"><h2>数字连线</h2><p>顺着箭头跳向下一格，依次经过锚点，把整张棋盘连成一笔。</p>
-      <div class="cardFoot"><span class="cardAction">开始游戏</span><span class="arrow" aria-hidden="true">→</span></div></div>
-  </a>
-  <button type="button" class="favorite" data-favorite="Route" aria-label="收藏数字连线" aria-pressed="false"><span aria-hidden="true">☆</span></button></article>
-<article class="cardSlot"><a class="gameCard circuitCard" data-game="Circuit" href="接通星图.html">
-    <div class="cover"><canvas aria-hidden="true"></canvas></div>
-    <div class="cardCopy"><h2>星图接线</h2><p>旋转线路，让光从星核出发，穿过星门，点亮每颗星。</p>
-      <div class="cardFoot"><span class="cardAction">开始游戏</span><span class="arrow" aria-hidden="true">→</span></div></div>
-  </a>
-  <button type="button" class="favorite" data-favorite="Circuit" aria-label="收藏星图接线" aria-pressed="false"><span aria-hidden="true">☆</span></button></article>
-<article class="cardSlot"><a class="gameCard lightsCard" data-game="Lights" href="十字翻灯.html">
-    <div class="cover"><canvas aria-hidden="true"></canvas></div>
-    <div class="cardCopy"><h2>十字翻灯</h2><p>一盏灯会牵动四个邻居。找出让整片灯阵熄灭的点击顺序。</p>
-      <div class="cardFoot"><span class="cardAction">开始游戏</span><span class="arrow" aria-hidden="true">→</span></div></div>
-  </a>
-  <button type="button" class="favorite" data-favorite="Lights" aria-label="收藏十字翻灯" aria-pressed="false"><span aria-hidden="true">☆</span></button></article>
-<article class="cardSlot"><a class="gameCard pictureCard" data-game="Picture" href="方格数织.html">
-    <div class="cover"><canvas aria-hidden="true"></canvas></div>
-    <div class="cardCopy"><h2>方格数织</h2><p>读出行与列的数字，逐格推理，在空白棋盘上还原图案。</p>
-      <div class="cardFoot"><span class="cardAction">开始游戏</span><span class="arrow" aria-hidden="true">→</span></div></div>
-  </a>
-  <button type="button" class="favorite" data-favorite="Picture" aria-label="收藏方格数织" aria-pressed="false"><span aria-hidden="true">☆</span></button></article>
+<template id="gameCardTemplate">
+  <article class="cardSlot">
+    <a class="gameCard">
+      <div class="cover"><canvas aria-hidden="true"></canvas></div>
+      <div class="cardCopy"><h2></h2><p></p>
+        <div class="cardFoot"><span class="cardAction">开始游戏</span><span class="arrow" aria-hidden="true">→</span></div>
+      </div>
+    </a>
+    <button type="button" class="favorite" aria-pressed="false"><span aria-hidden="true">☆</span></button>
+  </article>
+</template>
 </section>
 <p id="noFavorites" hidden>还没有收藏。到「全部游戏」点卡片上的 ☆，就能在这里找到它。</p>
 <p id="saveWarning" role="status"></p>
 </main>
-<script src="assets/core.js"></script>
-<script src="assets/circuit.js"></script>
-<script src="assets/profile.js"></script>
-<script src="assets/settings.js"></script>
-<script src="assets/lobby.js"></script>
+<script src="shared/catalog.js"></script>
+<script src="shared/core.js"></script>
+<script src="games/circuit/puzzle.js"></script>
+<script src="shared/profile.js"></script>
+<script src="shared/settings.js"></script>
+<script src="lobby/lobby.js"></script>
+<script src="lobby/covers.js"></script>
 </body></html>

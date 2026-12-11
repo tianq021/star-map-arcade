@@ -80,7 +80,7 @@ function writeProfile(){
 }
 function lastChart(mode){
   const current=chartSpec(profile.current);
-  return profile.last[mode]??(current?.mode===mode?profile.current:defaults[mode]);
+  return profile.last[mode]??(current?.mode===mode?profile.current:games[mode].firstChart);
 }
 
 function saveRound(key,state){

@@ -1,0 +1,9 @@
+body[data-mode="Lights"]{--accent:#f5c77f}
+.lamp{display:grid;place-items:center;position:absolute;inset:13%;border:1px solid #4b5358;border-radius:23%;background:linear-gradient(145deg,#2c3941,#1c262e);box-shadow:0 3px 0 #090f16;transform-style:preserve-3d}
+.lamp:before{content:"";width:28%;aspect-ratio:1;border-radius:50%;border:2px solid #78848a}
+.lamp.on{background:linear-gradient(140deg,#735b37,#534231);border-color:#bd995b}
+.lamp.on:before{background:#ffdb92;border-color:#ffe6b6;box-shadow:0 0 16px #eab871aa}
+.coin{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .48s var(--ease);transition-delay:var(--wait,0ms)}
+.coin .lamp{backface-visibility:hidden}
+.coin .on{transform:rotateX(180deg)}
+.lampOn .coin{transform:rotateX(180deg)}

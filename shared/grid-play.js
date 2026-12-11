@@ -4,7 +4,7 @@ let map,spec,state,marked=-1,focusCell=0,rewardText="",brush=1,view;
 const pageMode=document.body.dataset.mode;
 function snapshot(){return puzzles[pageMode].read(map,state.turns);}
 function save(){saveRound(profile.current,state);}
-function activeKey(key){return !sandbox&&chartSpec(key)?.level>stats.level?defaults[pageMode]:key;}
+function activeKey(key){return !sandbox&&chartSpec(key)?.level>stats.level?games[pageMode].firstChart:key;}
 function openMap(key,persist=true){
   key=activeKey(key);spec=chartSpec(key);
   map=puzzles[pageMode].generate(spec);
@@ -40,10 +40,8 @@ function build(){
   const board=$("board"),m=spec.mode,picture=m==="Picture",circuit=m==="Circuit",roam=spec.sector!==undefined;
   document.body.dataset.mode=m;
   $("name").textContent=circuit?spec.name:games[m].name;$("chartForm").hidden=!roam;$("levels").hidden=!circuit;
-  const guide=circuit?(roam?"相同字母的紫环是一对星门。接通一端，光就会从另一端继续前进。":"点击方格，顺时针旋转线路。让金色星核的光抵达每一颗星。"):
-    m==="Lights"?"点击一盏灯，它和上下左右的邻灯会一起翻面。让所有灯熄灭。":
-    "数字表示每行或每列的连续填色段长，相邻两段至少隔一格。点击填色，右键或切换工具画叉。";
-  $("guide").textContent=guide;$("modeRules").textContent=guide+(circuit?" 带锁的格子方向固定。":"");
+  const guide=gridView.guide(roam);
+  $("guide").textContent=guide;$("modeRules").textContent=guide+(gridView.extraRules||"");
   if(roam){$("sector").selectedIndex=spec.sector;$("chartId").value=spec.id;}
   $("frame").classList.toggle("picture",picture);$("frame").style.setProperty("--n",map.n);
   $("paintTools").hidden=!picture;setBrush(brush);
@@ -58,14 +56,7 @@ function build(){
   $("trial").href=gameURL(profile.current,true);
   for(let i=0;i<map.n**2;i++){
     const tile=document.createElement("button");tile.type="button";tile.className="tile";
-    if(circuit){
-      const arms=span("arms");for(let d=0;d<4;d++)if(map.masks[i]&(1<<d)){const arm=span("arm a"+d);arm.dataset.dir=d;arms.append(arm);}
-      const star=span("star");tile.append(arms,star);
-      if(map.jump.has(i)){star.classList.add("gate");star.textContent="AB"[map.gates.findIndex(pair=>pair.includes(i))];}
-      if(map.locks.has(i))tile.append(span("pin"));
-    }else if(m==="Lights"){
-      const coin=span("coin");coin.append(span("lamp"),span("lamp on"));tile.append(coin);
-    }else tile.append(span("inkmark"));
+    gridView.buildTile(tile,i);
     tile.onclick=()=>turn(i,picture?brush:1);tile.onfocus=()=>setFocus(i);
     tile.oncontextmenu=e=>{if(picture){e.preventDefault();turn(i,2);}};
     tile.onkeydown=e=>{
@@ -104,51 +95,14 @@ function celebrate(){
   }
 }
 function drawCells(prev,action){
-  const size=map.n**2,m=spec.mode,circuit=m==="Circuit",lights=m==="Lights";
-  let earliest=Infinity;
-  if(circuit&&prev)for(const j of view.lit)if(!prev.lit.has(j))earliest=Math.min(earliest,view.depth[j]);
+  const earliest=gridView.firstLitDepth?.(prev);
   Array.from($("board").children).forEach((tile,i)=>{
-    let label=position(i,map.n);
-    if(circuit){
-      const lit=view.lit.has(i);tile.classList.toggle("lit",lit);tile.classList.toggle("source",map.source===i);
-      tile.firstChild.style.transform="rotate("+state.turns[i]*90+"deg)";
-      tile.style.setProperty("--phase",((Math.max(0,view.depth[i])*.15)%2.4-2.4)+"s");
-      for(const arm of tile.firstChild.children){
-        const d=(Number(arm.dataset.dir)+state.turns[i])%4,j=neighbor(i,d,map.n);
-        const flow=lit&&j>=0&&Boolean(view.actual[j]&(1<<((d+2)%4)));
-        arm.classList.toggle("flow",flow);arm.classList.toggle("inward",flow&&view.depth[j]<view.depth[i]);
-      }
-      if(prev&&lit&&!prev.lit.has(i))ring(tile,"#aeffed",Math.min(480,(view.depth[i]-earliest)*60));
-      if(action===i)ring(tile,"#f5c98a");
-      label+="，"+(i===map.source?"星核":lit?"已点亮":"未点亮")+(map.jump.has(i)?"，星门 "+tile.children[1].textContent:"")+(map.locks.has(i)?"，锁定":"")+"，线路朝"+directions.filter((_,d)=>view.actual[i]&(1<<d)).join("、");
-    }else if(lights){
-      tile.style.setProperty("--wait",prev&&action!==i?"65ms":"0ms");
-      tile.classList.toggle("lampOn",view.lamps[i]);if(prev&&action===i)ring(tile,"#f5c77f");
-      label+=view.lamps[i]?"，亮灯":"，已熄灭";
-    }else{
-      const val=view.marks[i];tile.classList.toggle("painted",val===1);tile.classList.toggle("crossed",val===2);
-      if(prev&&prev.marks[i]!==val&&val!==0)animate(tile.firstChild,[{transform:"scale(.12) rotate(-9deg)",opacity:.2},{transform:"scale(1.08)",offset:.72},{transform:"scale(1)",opacity:1}],{duration:280,easing:"ease-out"});
-      label+="，"+["空白","已填色","已画叉"][val];
-    }
+    const label=position(i,map.n)+gridView.drawTile(tile,i,prev,action,earliest);
     tile.classList.toggle("hint",i===marked);tile.tabIndex=i===focusCell?0:-1;
-    tile.setAttribute("aria-label",label);tile.setAttribute("aria-disabled",String(view.won||(circuit&&(map.masks[i]===15||map.locks.has(i)))));
+    tile.setAttribute("aria-label",label);tile.setAttribute("aria-disabled",String(Boolean(view.won||gridView.locked?.(i))));
   });
-  let value,display;
-  if(circuit){value=view.lit.size;display=value+" / "+size;}
-  else if(lights){const on=view.lamps.filter(Boolean).length;value=size-on;display=on+" / "+size;}
-  else{
-    value=view.marks.filter(v=>v===1).length;display=value+" 格";
-    for(const [id,col] of [["rowClues",false],["colClues",true]]){
-      const expected=col?map.cols:map.rows;
-      lineClues(view.marks,map.n,col,1).forEach((c,i)=>{
-        const clue=$(id).children[i],ok=c.join(",")===expected[i].join(",");
-        if(prev&&ok&&!clue.classList.contains("satisfied"))animate(clue,[{opacity:.3},{opacity:1}],{duration:340});
-        clue.classList.toggle("satisfied",ok);
-      });
-    }
-  }
-  $("metric").textContent=circuit?"已点亮":lights?"剩余亮灯":"已填色";$("count").textContent=display;
-  const max=m==="Picture"?map.target.filter(Boolean).length:size;
+  const {value,max,display}=gridView.meter(prev);
+  $("metric").textContent=gridView.metricLabel;$("count").textContent=display;
   $("fill").style.width=Math.min(100,value/max*100)+"%";
 }
 function update(action=-1){
@@ -174,7 +128,7 @@ function update(action=-1){
   const notice=$("notice");notice.replaceChildren();
   if(won){
     const classic=spec.index!==undefined,allClassic=levels.every((_,i)=>profile.records["c"+i]);
-    notice.append(classic&&allClassic?"三张星图全部点亮。":spec.mode==="Circuit"?"星图已点亮。":spec.mode==="Lights"?"灯已全部熄灭。":"图案已完成。");
+    notice.append(classic&&allClassic?"三张星图全部点亮。":gridView.success);
     if(rewardText)notice.append(rewardText+" ");
     const btn=document.createElement("button");btn.className="next";let next=profile.roam;
     if(!classic){next=chartKey(spec.sector,spec.id===maxChart?1:spec.id+1,spec.mode);btn.textContent="下一张星图";}
@@ -183,12 +137,12 @@ function update(action=-1){
     btn.onclick=()=>{openMap(next);$("board").children[focusCell].focus();};notice.append(btn);
     if(prev&&!prev.won)celebrate();
   }else if(marked>=0){
-    const verb=spec.mode==="Circuit"?"旋转":spec.mode==="Lights"?"翻动":map.target[marked]?"填上":"清空";
+    const verb=gridView.hintVerb(marked);
     notice.textContent="试着"+verb+position(marked,map.n)+"的方格。";
   }
 }
 function turn(i,tool=1){
-  if(view.won||(spec.mode==="Circuit"&&(map.masks[i]===15||map.locks.has(i))))return;
+  if(view.won||gridView.locked?.(i))return;
   let action=i;
   if(spec.mode==="Picture"){action=i*3+state.turns[i];state.turns[i]=state.turns[i]===tool?0:tool;}
   else state.turns[i]++;
@@ -209,9 +163,7 @@ $("hint").onclick=()=>{
 };
 $("inspect").onclick=()=>{
   const data={key:profile.current,mode:spec.mode,size:map.n,moves:state.moves,won:view.won};
-  if(spec.mode==="Circuit")Object.assign(data,{connections:view.actual,powered:[...view.lit],source:map.source,gates:map.gates});
-  else if(spec.mode==="Lights")data.lamps=view.lamps;
-  else Object.assign(data,{rowClues:map.rows,columnClues:map.cols,marks:view.marks});
+  Object.assign(data,gridView.diagnostics());
   $("diag").value=JSON.stringify(data);$("diag").hidden=false;$("diag").select();
 };
 

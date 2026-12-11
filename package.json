@@ -1,0 +1,13 @@
+{
+  "name": "star-map-arcade",
+  "version": "1.0.0",
+  "private": true,
+  "description": "离线 HTML 烧脑游戏合集，包含共享大厅、进度和每日挑战。",
+  "scripts": {
+    "dev": "python -m http.server 4173 --bind 127.0.0.1",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

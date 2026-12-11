@@ -11,7 +11,9 @@ const root = path.resolve(__dirname, "..");
 const serviceName = "star-map-arcade";
 const maxBytes = 8 * 1024 * 1024;
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-const types = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript" };
+const types = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".mp3": "audio/mpeg" };
+const legacyPages = new Map(Object.values(games).map(({ page }) =>
+  ["/" + path.posix.basename(page), "/" + page]));
 
 function publicFiles() {
   const files = new Map();
@@ -23,6 +25,8 @@ function publicFiles() {
     }
   }
   collect("", [".html"]);
+  collect("pages", [".html"]);
+  collect("games/third-knock/audio", [".mp3"]);
   for (const folder of ["shared", "games", "lobby", "admin"]) collect(folder, [".js", ".css"]);
   files.set("/", files.get("/index.html"));
   files.set("/admin", files.get("/后台.html"));
@@ -130,11 +134,31 @@ function createArcade(databaseFile) {
         return json(200, { id });
       }
       if (route === "/admin/" && req.method === "GET") { res.writeHead(302, { Location: "/admin" }); return res.end(); }
+      if (legacyPages.has(route) && ["GET", "HEAD"].includes(req.method)) {
+        res.writeHead(308, { Location: encodeURI(legacyPages.get(route)) + url.search });
+        return res.end();
+      }
       const asset = files.get(route);
       if (!asset) throw problem(404, "页面不存在");
       if (!["GET", "HEAD"].includes(req.method)) throw problem(405, "此页面仅支持读取");
       const body = await fs.promises.readFile(asset);
-      res.writeHead(200, { "Content-Type": types[path.extname(asset)] + "; charset=utf-8", "Content-Length": body.length });
+      if(path.extname(asset)===".mp3"){
+        res.setHeader("Accept-Ranges","bytes");
+        res.setHeader("Content-Type","audio/mpeg");
+        if(req.headers.range){
+          const range=/^bytes=(\d*)-(\d*)$/.exec(req.headers.range);
+          const start=range?.[1]?Number(range[1]):Math.max(0,body.length-Number(range?.[2]));
+          const end=range?.[1]&&range[2]?Math.min(body.length-1,Number(range[2])):body.length-1;
+          if(!range||(!range[1]&&!range[2])||start>end||start>=body.length){
+            res.writeHead(416,{"Content-Range":"bytes */"+body.length});return res.end();
+          }
+          res.writeHead(206,{"Content-Range":`bytes ${start}-${end}/${body.length}`,"Content-Length":end-start+1});
+          return res.end(req.method==="HEAD"?undefined:body.subarray(start,end+1));
+        }
+        res.writeHead(200,{"Content-Length":body.length});
+      }else{
+        res.writeHead(200, { "Content-Type": types[path.extname(asset)] + "; charset=utf-8", "Content-Length": body.length });
+      }
       res.end(req.method === "HEAD" ? undefined : body);
     } catch (err) {
       if (!err.status) console.error(err);

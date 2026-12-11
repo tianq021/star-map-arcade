@@ -1,0 +1,23 @@
+body[data-mode="Knock"]{--accent:#aad5a4;--aqua:#acd9ac;--edge:#405348;background:#14201c;color:#e9eee4}
+.desk{position:relative;max-width:1080px;margin:auto;padding:0 clamp(16px,4vw,52px) 36px}
+.desk header{min-height:65px}.brief{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(20px,6vw,75px);margin:28px 0 22px;align-items:center}
+.caseLabel,.scopeHead span,.selection{font-size:13px;color:#c2c8ab;letter-spacing:.03em}
+.brief h2{font:500 clamp(32px,4.5vw,56px)/1.15 "STZhongsong","SimSun",serif;margin:6px 0 12px}
+.brief p,.scope p,.dossier p{margin:6px 0}.brief #lead{line-height:1.75}
+.logbook{background:#e6dfc7;color:#323a31;padding:15px 19px;border-left:4px solid #a88958;box-shadow:2px 4px 0 #0f1916}
+.desk h3{font-size:17px;margin:0}.logbook h3{font:600 16px/1.5 "STZhongsong","SimSun",serif}.logbook p{font-size:14px}
+.scope,.dossier,.track{border:1px solid var(--edge);border-radius:7px;background:#1c2a23;padding:15px}
+.scope{background:#111d19}.scopeHead{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.scope p{font-size:13px;color:#bac8ba}.scope canvas{display:block;width:100%;height:92px;margin:8px 0;background:#14251e;border-block:1px solid #394b3f}
+#tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.track h3{margin-bottom:10px;color:#e6cf9e}.clips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.clip{background:#15221c;border:1px solid var(--edge);border-radius:3px;padding:6px 8px;text-align:left;min-width:0}
+.clip time{display:block;color:#b5bfae;font:12px/1.5 Consolas,monospace}.clip span{font-size:15px}
+.clip[aria-pressed=true],#choices [aria-pressed=true]{border-color:#aad5a4;box-shadow:inset 3px 0 #aad5a4;background:#283b2e}
+.transcript{min-height:3.2em;margin:12px 0;color:#dce5d7}.tapeControls,#choices{display:flex;flex-wrap:wrap;gap:6px}
+.tapeControls button,#choices button{font-size:14px;padding:6px 10px}.selection{margin:9px 0 0}.dossier{background:#243027}
+#choices{margin:10px 0}#choices button{text-align:left}.next{font-weight:600;padding:7px 13px}
+.dossier .actions{margin-top:10px}#tip,#feedback{color:#e7c389}#feedback:empty{display:none}
+#result p{max-width:64ch;line-height:1.8}
+.trim{margin:10px 0 0;border:1px solid var(--edge);font-size:13px;color:#c6d1c2;padding:4px 9px 8px}.trim label{display:inline-block;margin-right:8px}.trim input{width:55px;font:14px Consolas,monospace;background:#15221c;color:var(--text);border:1px solid #718474;padding:3px}
+@media(max-width:680px){.brief,#tracks{grid-template-columns:1fr}.brief{gap:10px;margin:16px 0}.scope,.track,.dossier{padding:12px}.transcript{min-height:0}.scopeHead{flex-wrap:wrap;gap:3px}.desk h1{font-size:14px}}

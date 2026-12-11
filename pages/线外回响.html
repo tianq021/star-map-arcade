@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a24"><title>线外回响 · 星图游艺室</title>
+<link rel="stylesheet" href="../shared/styles/base.css"><link rel="stylesheet" href="../shared/styles/site.css">
+<link rel="stylesheet" href="../games/echo/game.css"></head>
+<body data-mode="Echo"><main class="echoDesk">
+<header class="gameHeader"><nav aria-label="当前位置"><a class="homeLink" href="../index.html"><span class="emblem" aria-hidden="true"></span>游戏大厅</a><span class="crumb">/</span><h1>线外回响</h1></nav><button id="help" class="quiet">玩法与存档</button></header>
+<div class="echoLayout"><section class="instrument">
+  <div class="screenHead"><span id="eyebrow"></span><span class="signal" aria-hidden="true">▂ ▄ ▆</span></div>
+  <h2 id="sceneTitle" tabindex="-1"></h2><p id="story"></p>
+  <div id="sky" class="sky" aria-hidden="true"><canvas id="skyCanvas" width="650" height="165"></canvas></div>
+  <div id="boardArea" hidden><p id="boardGuide"></p><div id="board" aria-label="因果星座"></div><p id="boardStatus" role="status"></p>
+    <div class="actions" id="tools"><button class="quiet" id="undo">撤销 · 2 点</button><button class="quiet" id="hint">提示 · 1 点</button><button class="quiet" id="returnHub">返回枢纽</button></div>
+  </div>
+  <div id="relicPanel" hidden><label class="weave"><input type="checkbox" id="weave"><span id="weaveText"></span></label><div id="relics" class="options"></div></div>
+  <div id="replayGrid" hidden aria-label="痕迹回放"></div>
+  <div class="actions"><button class="next" id="primary"></button><button class="quiet" id="restart" hidden>再走一轮</button></div>
+  <p class="status" id="message" role="status"></p>
+</section>
+<aside class="journal"><h2>超线枢纽</h2><nav id="timeline" aria-label="时间线节点"></nav>
+  <section id="archive" aria-live="polite"><h3 id="traceTitle"></h3><p id="traceText"></p><div id="revisions" class="options"></div></section>
+  <section class="observer"><h3>观测者来信</h3><p id="observer"></p></section>
+</aside></div>
+<footer class="telemetry"><span>因果点 <b id="points"></b></span><label>悖论 <progress id="paradoxBar" max="100"></progress> <b id="paradox"></b></label><span id="collection"></span></footer>
+<small id="saveWarning" role="status"></small>
+</main>
+<script src="../shared/catalog.js"></script><script src="../shared/core.js"></script><script src="../games/circuit/puzzle.js"></script>
+<script src="../shared/placement-play.js"></script><script src="../games/echo/puzzle.js"></script><script src="../shared/profile.js"></script>
+<script src="../shared/settings.js"></script><script src="../shared/backup-client.js"></script><script src="../games/echo/view.js"></script>
+</body></html>

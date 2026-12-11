@@ -18,7 +18,7 @@ function runtime(base = root, page = "index.html") {
 
 test("games resolve from the lobby and game pages under file and HTTP", () => {
   for (const base of [root, new URL("http://localhost:4173/arcade/")]) {
-    for (const page of ["index.html", "十字翻灯.html"]) {
+    for (const page of ["index.html", "pages/十字翻灯.html"]) {
       const { games, gamePage, gameURL } = runtime(base, page);
       for (const [mode, game] of Object.entries(games)) {
         const expected = new URL(game.page, base).href;
@@ -32,25 +32,25 @@ test("games resolve from the lobby and game pages under file and HTTP", () => {
   }
 });
 
-test("all pages live beside the lobby and load their own module assets", () => {
+test("game pages live in pages/ and load their own module assets", () => {
   const { games } = runtime();
   const legacyNames = {
     Circuit: "接通星图", Lights: "十字翻灯", Picture: "方格数织", Code: "色码破译", Route: "数字连线"
   };
-  const pageNames = ["index.html", "后台.html", ...Object.values(games).map(game => game.page)];
-  assert.deepEqual(readdirSync(root).filter(name => name.endsWith(".html")).sort(), pageNames.slice().sort());
-  const moduleFiles = readdirSync(new URL("games/", root), { recursive: true });
-  assert.ok(moduleFiles.every(name => !name.endsWith(".html")));
+  const gamePaths = Object.values(games).map(game => game.page);
+  assert.deepEqual(readdirSync(root).filter(name => name.endsWith(".html")).sort(), ["index.html", "后台.html"]);
+  assert.deepEqual(readdirSync(new URL("pages/", root)).filter(name => name.endsWith(".html"))
+    .map(name => "pages/" + name).sort(), gamePaths.slice().sort());
   for (const [mode, game] of Object.entries(games)) {
     const page = new URL(game.page, root);
     const html = read(page);
     assert.ok(html.includes('data-mode="' + mode + '"'));
     for (const asset of ["puzzle.js", "view.js", "game.css"]) {
-      assert.ok(html.includes('="games/' + game.folder + '/' + asset + '"'));
+      assert.ok(html.includes('="../games/' + game.folder + '/' + asset + '"'));
     }
-    if (legacyNames[mode]) assert.equal(game.page, legacyNames[mode] + ".html");
+    if (legacyNames[mode]) assert.equal(game.page, "pages/" + legacyNames[mode] + ".html");
   }
-  for (const name of pageNames) {
+  for (const name of ["index.html", "后台.html", ...gamePaths]) {
     const page = new URL(name, root);
     for (const [, ref] of read(page).matchAll(/(?:src|href)="([^"]+)"/g)) {
       assert.ok(statSync(new URL(ref, page)).isFile(), page.pathname + " → " + ref);
@@ -75,7 +75,7 @@ test("chart IDs from existing saves keep their historical seeds", () => {
 });
 
 test("Chinese bookmarks open their original chart or sandbox", () => {
-  const { routeParam, sandbox } = runtime(root, "十字翻灯.html?chart=f1-22#sandbox=f4-83");
+  const { routeParam, sandbox } = runtime(root, "pages/十字翻灯.html?chart=f1-22#sandbox=f4-83");
   assert.equal(routeParam("chart"), "f1-22");
   assert.equal(routeParam("sandbox"), "f4-83");
   assert.equal(sandbox, true);

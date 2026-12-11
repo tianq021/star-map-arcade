@@ -1,14 +1,5 @@
 "use strict";
 
-function shuffled(items, rng) {
-  const result = [...items];
-  for (let i = result.length - 1; i > 0; i--) {
-    const j = Math.floor(rng() * (i + 1));
-    [result[i], result[j]] = [result[j], result[i]];
-  }
-  return result;
-}
-
 function placementGame(game) {
   let markEmpty = false;
   function change(cell, note = markEmpty) {

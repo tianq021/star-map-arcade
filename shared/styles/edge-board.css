@@ -1,0 +1,13 @@
+.edgeBoard{position:relative;isolation:isolate;aspect-ratio:1;width:100%;container-type:inline-size;overflow:hidden;border:1px solid var(--board-border);border-radius:8px;user-select:none}
+.edgeBoard .lane,.edgeBoard .island,.loopClue,.loopDot{position:absolute;transform:translate(-50%,-50%);margin:0}
+.lane{display:grid;place-items:center;border:0;background:transparent;padding:0;color:var(--accent);border-radius:4px}
+.lane.across{width:var(--length);height:calc(var(--unit)*.46)}
+.lane.down{width:calc(var(--unit)*.46);height:var(--length)}
+.lane:before{content:"";background:var(--guide-line)}
+.lane.across:before{width:100%;height:1px}.lane.down:before{height:100%;width:1px}
+.lane.across[data-lines="1"]:before{height:4px;background:currentColor}
+.lane.down[data-lines="1"]:before{width:4px;background:currentColor}
+.edgeBoard .suggested{background:#edbf743b;outline:2px dashed var(--gold);outline-offset:-2px}
+.edgeBoard button:focus-visible{z-index:4;outline:2px solid white;outline-offset:-2px}
+.edgeBoard button:disabled{opacity:1}
+#boardStatus{display:block;margin-top:10px;color:var(--muted);font-size:13px}

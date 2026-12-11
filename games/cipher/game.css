@@ -1,0 +1,26 @@
+body[data-mode="Cipher"] { --accent: #e5c991 }
+.cipherSheet {
+  color: #273731;
+  background: linear-gradient(115deg, #eee6cf, #dbd1af);
+  border-radius: 3px;
+  border-left: 5px solid #ad7756;
+  padding: 14px clamp(10px, 3vw, 22px);
+}
+.cipherSheet table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px }
+.cipherSheet caption { text-align: left; font: 600 20px/1.7 "STZhongsong", "SimSun", serif; margin-bottom: 5px }
+.cipherSheet th { font-size: 12px; color: #505646; font-weight: 600; white-space: nowrap }
+.cipherSheet td, .cipherSheet th { border-top: 1px solid #9e9b81; padding: 5px 4px; }
+.cipherSheet td:first-child { color: #545b4c; font: 12px "Courier New", monospace }
+.cipherSheet td:nth-child(2) { width: 35% }
+.cipherSheet [data-slot] { display: inline-block; text-align: center; min-width: 1.2em; font: 700 18px/1.4 Georgia, serif }
+.cipherSheet .tracked { background: #f7d484; border-radius: 3px; box-shadow: inset 0 -2px #98602a }
+.cipherRoute { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px }
+.cipherRoute button { display: grid; justify-items: center; background: var(--dark); border: 1px solid var(--edge); border-radius: 5px; padding: 5px 0 }
+.cipherRoute button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 -2px var(--accent) }
+.cipherRoute b { font: 24px/1.25 Georgia, serif; color: var(--accent) }
+.cipherRoute span { font-size: 13px }
+.cipherHeading { display: flex; justify-content: space-between; align-items: baseline; gap: 8px }
+.cipherHeading h2, #portPrompt { font-size: 15px; font-weight: 600; margin: 14px 0 6px }
+.cipherHeading small { color: var(--muted) }
+.cipherPorts { display: flex; flex-wrap: wrap; gap: 6px }
+.cipherPorts button { padding: 6px 12px }

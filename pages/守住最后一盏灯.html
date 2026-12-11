@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c2025"><title>守住最后一盏灯 · 星图游艺室</title>
+<link rel="stylesheet" href="../shared/styles/base.css"><link rel="stylesheet" href="../shared/styles/site.css">
+<link rel="stylesheet" href="../games/beacon/game.css"></head>
+<body data-mode="Beacon"><main class="watch">
+<header class="gameHeader"><nav aria-label="当前位置"><a class="homeLink" href="../index.html"><span aria-hidden="true">←</span> 游戏大厅</a><span class="crumb">/</span><span>雾岬守备站</span></nav><button class="quiet" id="help">玩法与存档</button></header>
+<div class="mast"><div><h1>守住最后一盏灯</h1><p>长按海面定向照射，松手恢复巡航。光束离开后，守备塔还能作战三秒。</p></div>
+<div class="integrity"><span>灯塔耐久</span><strong id="health">12 / 12</strong><div id="segments" aria-hidden="true"></div></div></div>
+<div class="station">
+<section class="chart" aria-label="海域防守">
+<div class="chartHead"><span><i></i> 雾岬海图</span><span id="status">待命</span></div>
+<canvas width="760" height="430" id="sea" aria-label="三水道海图。长按定向照射，也可使用水道按钮。"></canvas>
+<div class="chartFoot"><div><h2 id="tideTitle"></h2><p id="brief"></p></div>
+<button type="button" id="command" class="command"></button></div>
+</section>
+<aside class="console"><section><div class="sectionHead"><h2>探照灯</h2><span id="lampMode">自动巡航</span></div>
+<div id="channels" class="channels" aria-label="选择水道"></div>
+<button class="auto" id="sweep" type="button">↻ 自动巡航 <kbd>0</kbd></button></section>
+<section class="stores"><div class="sectionHead"><h2>岸防补给</h2><span id="supply"></span></div>
+<p id="storesGuide">整备时可强化岸防或修补灯塔。</p>
+<div id="upgrades"></div><button id="repair" class="repair" type="button">修补耐久 +3 <small>1 份</small></button></section></aside>
+</div><p id="notice" role="status"></p><small id="saveWarning" role="status"></small>
+</main>
+<script src="../shared/catalog.js"></script><script src="../shared/core.js"></script><script src="../games/circuit/puzzle.js"></script>
+<script src="../games/beacon/puzzle.js"></script><script src="../shared/profile.js"></script><script src="../shared/settings.js"></script>
+<script src="../shared/backup-client.js"></script><script src="../games/beacon/chart.js"></script><script src="../games/beacon/view.js"></script>
+</body></html>

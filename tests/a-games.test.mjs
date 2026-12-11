@@ -85,3 +85,33 @@ test("client and backup server accept the new turns and reject invalid saved his
     state.history=[];state.turns[1]=prefix==="l"?2:3;assert(!checkProfile(save));
   }
 });
+
+test("cipher clues uniquely identify every port across all four sectors", () => {
+  const {makeCipher, cipherSolved} = runInContext(
+    readFileSync(new URL("games/cipher/puzzle.js", root), "utf8") + "\n;({makeCipher, cipherSolved})", context);
+  for (let tier = 1; tier <= 4; tier++) {
+    for (let id = 1; id <= 100; id++) {
+      const key = "d" + tier + "-" + id;
+      const spec = chartSpec(key);
+      const map = makeCipher(spec);
+      assert.deepEqual(map, makeCipher(spec));
+      assert.equal(new Set(map.ports).size, spec.n);
+      assert.equal(new Set(map.marks).size, spec.n);
+      const translation = map.marks.map((_, slot) => {
+        const matches = map.ports.map((_, port) => port).filter(port =>
+          map.clues.every(clue => clue.slots.includes(slot) === clue.ports.includes(port)));
+        assert.equal(matches.length, 1);
+        return matches[0];
+      });
+      const state = {translation, moves: spec.n, hints: 0};
+      assert.ok(cipherSolved(map, state));
+      const profile = {version: 4, current: key, roam: "1-1", sessions: {[key]: state}, records: {}};
+      assert.ok(checkProfile(profile));
+      state.translation[0] = -1;
+      assert.ok(checkProfile(profile));
+      assert.equal(cipherSolved(map, state), false);
+      state.translation[0] = spec.n;
+      assert.equal(checkProfile(profile), false);
+    }
+  }
+});

@@ -7,7 +7,7 @@ function dailyChallenge(date=new Date()){
   const {year,month,day}=parts,dayNumber=Math.floor(Date.UTC(+year,+month-1,+day)/86400000);
   const launch=Date.UTC(2026,11,12)/86400000;
   const rotation=dayNumber<launch?["Circuit","Lights","Picture","Code","Route"]:
-    ["Stars","Akari","Laser","Circuit","Lights","Picture","Code","Route"];
+    ["Stars","Akari","Laser","Circuit","Lights","Picture","Code","Route","Cipher","Loop","Bridges"];
   const dayIndex=dayNumber<launch?dayNumber:dayNumber-launch;
   return {date:year+"-"+month+"-"+day,key:chartKey(0,Number(year+month+day),rotation[dayIndex%rotation.length])};
 }
@@ -62,7 +62,12 @@ function renderLobby(){
   for(const card of document.querySelectorAll(".gameCard")){
     const key=lastChart(card.dataset.game),session=profile.sessions[key];
     // Normal entries look up the latest session for this mode when the page opens.
-    card.querySelector(".cardAction").textContent=session?(profile.records[key]?"进入游戏 · 最高 "+profile.records[key]+" 分":"继续游戏 · "+session.moves+" 步"):"开始游戏";
+    let progress=session?.moves+" 步";
+    if(session&&card.dataset.game==="Forge")progress="机体 Lv."+forgeLevel(session)+" · 已过 "+session.cleared+"/6 关";
+    if(session&&card.dataset.game==="Delve")progress=session.phase==="explore"?"地下 "+(session.floor+1)+" 层":"探险已结束";
+    if(session&&card.dataset.game==="Beacon")progress="第 "+(session.wave+1)+" 潮";
+    if(session&&card.dataset.game==="Witness")progress=chartSpec(key).name+" · 第 "+(session.round+1)+" 案";
+    card.querySelector(".cardAction").textContent=session?(profile.records[key]?"进入游戏 · 最高 "+profile.records[key]+" 分":"继续游戏 · "+progress):"开始游戏";
   }
   const last=chartSpec(profile.current),session=profile.sessions[profile.current],resume=$("resume");
   resume.hidden=!session;

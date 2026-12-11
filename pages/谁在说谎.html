@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#26223b"><title>谁在说谎 · 星图游艺室</title>
+<link rel="stylesheet" href="../shared/styles/base.css"><link rel="stylesheet" href="../shared/styles/site.css"><link rel="stylesheet" href="../games/witness/game.css"></head>
+<body data-mode="Witness"><main class="hearing">
+<header class="gameHeader"><nav aria-label="当前位置"><a class="homeLink" href="../index.html">← 游戏大厅</a><span class="crumb">/</span><h1>谁在说谎</h1></nav><button id="help" class="quiet">玩法与存档</button></header>
+<div class="difficultyBar"><div class="tierChoices" role="group" aria-label="案件难度"><span>难度</span><div id="tiers"></div></div><span id="tierRule"></span></div>
+<section class="caseBanner"><div><p id="fileNo"></p><h2 id="caseName" tabindex="-1"></h2><p id="premise"></p></div><canvas id="vignette" width="296" height="128" aria-hidden="true"></canvas></section>
+<div class="reading"><section><div class="sectionTitle"><h2 id="question">谁在说谎？</h2><span id="instruction">点选一个人作出指认</span></div><div id="statements"></div></section>
+<section class="sources"><div class="sectionTitle"><h2>现场记录</h2><span>均已核实</span></div><div id="records"></div></section></div>
+<p id="feedback" role="status"></p>
+<section class="solution" id="solution" hidden><div><h2 id="verdict" tabindex="-1"></h2><p id="reason"></p><p id="order"></p><p id="reward"></p></div><button id="nextCase" type="button"></button></section>
+<small id="saveWarning" role="status"></small></main>
+<script src="../shared/catalog.js"></script><script src="../shared/core.js"></script><script src="../games/circuit/puzzle.js"></script><script src="../games/witness/puzzle.js"></script>
+<script src="../shared/profile.js"></script><script src="../shared/settings.js"></script><script src="../shared/backup-client.js"></script><script src="../games/witness/view.js"></script></body></html>

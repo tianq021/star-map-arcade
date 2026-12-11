@@ -6,6 +6,26 @@ import { mkdtemp, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import backend from "../server/server.cjs";
+import catalog from "../shared/catalog.js";
+
+test("old game bookmarks redirect to the moved pages with their query intact", async t => {
+  const server = backend.createArcade(":memory:");
+  server.listen(0, "127.0.0.1");
+  await once(server, "listening");
+  t.after(() => new Promise(resolve => server.close(resolve)));
+  const base = "http://127.0.0.1:" + server.address().port;
+  for (const [mode, game] of Object.entries(catalog.games)) {
+    const query = "?chart=" + game.firstChart;
+    const legacy = new URL(path.posix.basename(game.page) + query, base);
+    const redirect = await fetch(legacy, { redirect: "manual" });
+    assert.equal(redirect.status, 308);
+    const target = new URL(redirect.headers.get("location"), base);
+    assert.equal(target.href, new URL(game.page + query, base).href);
+    const response = await fetch(target);
+    assert.equal(response.status, 200);
+    assert.ok((await response.text()).includes('data-mode="' + mode + '"'));
+  }
+});
 
 test("loopback API keeps pinned revisions, expires old auto backups and survives a restart", async t => {
   const dir = await mkdtemp(path.join(os.tmpdir(), "star-map-test-"));
@@ -28,6 +48,13 @@ test("loopback API keeps pinned revisions, expires old auto backups and survives
   const save = () => post("/api/backups", { client, profile });
   const list = async () => (await fetch(base + "/api/backups")).json();
   assert.equal((await fetch(base + "/admin")).status, 200);
+  const tape = base + "/games/third-knock/audio/phone.mp3";
+  const part = await fetch(tape, {headers:{Range:"bytes=100-199"}});
+  assert.equal(part.status,206);
+  assert.equal(part.headers.get("content-type"),"audio/mpeg");
+  assert.match(part.headers.get("content-range"),/^bytes 100-199\/\d+$/);
+  assert.equal((await part.arrayBuffer()).byteLength,100);
+  assert.equal((await fetch(tape,{headers:{Range:"bytes=200-100"}})).status,416);
   assert.equal((await fetch(base + "/server/server.cjs")).status, 404);
   assert.equal((await post("/api/backups", { client, profile }, "null")).status, 403);
   assert.equal((await post("/api/backups", { client, profile:{} })).status, 400);

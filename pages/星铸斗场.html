@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171b28"><title>星铸斗场 · 星图游艺室</title>
+<link rel="stylesheet" href="../shared/styles/base.css"><link rel="stylesheet" href="../shared/styles/site.css">
+<link rel="stylesheet" href="../games/starforge/game.css"></head>
+<body data-mode="Forge"><main class="forgeRoom">
+<header class="gameHeader"><nav aria-label="当前位置"><a href="../index.html" class="homeLink">← 游戏大厅</a><span class="crumb">/</span><span>星铸斗场</span></nav><button class="quiet" id="help">玩法与存档</button></header>
+<div class="forgeTitle"><div><h1>星铸斗场</h1><p>驾驶机甲穿过赤砂航线，夺回锻星王座。</p></div>
+<div class="career"><div><strong id="rank"></strong><span id="xp"></span></div><progress id="xpBar" aria-label="机体升级经验"></progress></div></div>
+<div class="forgeLayout">
+<section class="arena" aria-label="战斗">
+<div class="route"><label for="route">赤砂航线</label><select id="route"></select><span id="round"></span></div>
+<div class="field"><canvas id="scene" width="420" height="148" aria-label="赤砂星表，两台机甲在战场对峙"></canvas></div>
+<div class="readings"><div><div class="gaugeHead"><b id="pilot"></b><span id="hull"></span></div><progress id="hpBar" aria-label="机体耐久"></progress></div>
+<div class="hostile"><div class="gaugeHead"><b id="target"></b><span id="foeHull"></span></div><progress id="foeBar" aria-label="敌机耐久"></progress></div></div>
+<section class="commands"><div class="commandHead"><h2 id="commandTitle"></h2><span id="energy"></span></div>
+<p id="intent"></p>
+<div id="actions" class="commandGrid"></div>
+<div class="launchLine"><button id="launch" class="launch" type="button"></button><button id="retreat" class="quiet" type="button" hidden>撤回机库</button></div>
+</section><div class="report" role="status" id="report"></div>
+</section>
+<aside class="hangar" aria-label="机库配置"><div class="hangarHead"><h2>机库</h2><span id="alloy"></span></div>
+<p id="loadout"></p>
+<div class="tabs" role="group" aria-label="机库分类"><button data-slot="weapon">武器</button><button data-slot="gear">装备</button><button data-slot="form">进化</button></div>
+<div class="rack" id="rack"></div><button type="button" class="upgrade" id="upgrade"></button>
+<p class="hangarNote" id="hangarNote"></p></aside>
+</div><small id="saveWarning" role="status"></small></main>
+<script src="../shared/catalog.js"></script><script src="../shared/core.js"></script><script src="../games/circuit/puzzle.js"></script>
+<script src="../shared/profile.js"></script><script src="../shared/settings.js"></script><script src="../shared/backup-client.js"></script>
+<script src="../games/starforge/puzzle.js"></script><script src="../games/starforge/art.js"></script><script src="../games/starforge/view.js"></script>
+</body></html>

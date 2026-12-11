@@ -52,8 +52,12 @@ puzzles.Picture={
     for(let r=0;r<n;r++){const len=1+pick(n-1);for(let c=0;c<n;c++)target[r*n+c]=c<len;}
     setClues();return result;
   },
+  // 两种解法都算过关：填满黑格（原规则），或把所有空格画叉——剩下的格子由排除法自动补色。
   read(map,turns){
-    const marks=turns.slice();return {marks,won:marks.every((v,i)=>(v===1)===map.target[i])};
+    const marks=turns.slice(),target=map.target;
+    const painted=marks.every((v,i)=>(v===1)===target[i]);
+    const eliminated=target.every((t,i)=>t?marks[i]!==2:marks[i]===2);
+    return {marks,won:painted||eliminated,eliminated};
   },
   hint:(map,view)=>view.marks.findIndex((v,i)=>(v===1)!==map.target[i])
 };

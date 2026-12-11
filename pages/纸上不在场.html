@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#303b36"><title>纸上不在场 · 星图游艺室</title>
+<link rel="stylesheet" href="../shared/styles/base.css"><link rel="stylesheet" href="../shared/styles/site.css"><link rel="stylesheet" href="../games/paper-alibi/game.css"></head>
+<body data-mode="Paper"><main class="casefile">
+<header class="gameHeader"><nav><a class="homeLink" href="../index.html">← 游戏大厅</a><span class="crumb">/</span><span>西厅画廊卷宗</span></nav><button class="quiet" id="help">玩法与存档</button></header>
+<div class="caseTitle"><div><h1>纸上不在场</h1><p>20:10，一位观众发现《夜渡》从展墙上消失了。今晚留下了六件纸证物。</p></div><div class="seal" aria-hidden="true">西厅<br>存查</div></div>
+<section id="desk" class="workbench" aria-label="证物检视台">
+<aside class="cabinet"><h2>证物夹</h2><p>选两件叠印，点已选件撤下。换件会撤下先选的一件。</p><div id="files"></div><button id="hint" type="button">取一条提示</button></aside>
+<div class="viewer"><div class="viewerHead"><h2 id="sheetTitle"></h2><button type="button" id="flip">翻至背面 ↻</button></div>
+<canvas id="glass" width="660" height="229" aria-label="纸证物透光检视图"></canvas>
+<div class="caption"><p id="sheetText"></p><div id="adjust" hidden><label for="slide">叠印位置</label><input type="range" min="0" max="100" id="slide"><output for="slide" id="position"></output><button id="pin" class="inkButton">固定叠印</button></div></div>
+</div></section>
+<section id="report" class="report" hidden><div class="reportTitle"><h2 id="reportTitle"></h2><button id="backDesk">返回检视台</button></div><p id="reportIntro"></p><div id="lines"></div><button class="inkButton" id="fileCase">签署结案</button></section>
+<div class="notes"><div class="notesHead"><h2>调查笔记 <span id="count"></span></h2><button id="toReport" class="inkButton" hidden>整理时间线 →</button></div><p id="emptyNote">固定一组吻合的叠印后，发现会收录在这里。</p><ol id="findings"></ol></div>
+<p class="message" id="message" role="status"></p><small id="saveWarning" role="status"></small></main>
+<script src="../shared/catalog.js"></script><script src="../shared/core.js"></script><script src="../games/circuit/puzzle.js"></script>
+<script src="../games/paper-alibi/puzzle.js"></script><script src="../shared/profile.js"></script><script src="../shared/settings.js"></script><script src="../shared/backup-client.js"></script>
+<script src="../games/paper-alibi/paper.js"></script><script src="../games/paper-alibi/view.js"></script></body></html>

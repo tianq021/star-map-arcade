@@ -1,0 +1,35 @@
+body[data-mode="Witness"]{background:radial-gradient(ellipse at 80% -25%,#434258,#232735 65%);color:#f0ecdc;--edge:#585e68;--gold:#ffb390}
+body[data-mode="Witness"]:before{background:repeating-linear-gradient(110deg,transparent 0 5px,#dbcfca03 5px 6px)}
+.hearing{position:relative;width:min(1120px,100%);margin:auto;padding:0 clamp(15px,4vw,54px) 30px}
+.hearing .gameHeader{min-height:56px;border-color:#62616e99;color:#c8c4c4;font-size:14px}.gameHeader .homeLink{color:#f1e8d7}
+.difficultyBar,.tierChoices,#tiers{display:flex;gap:10px;align-items:center}.difficultyBar{margin-top:16px;justify-content:space-between;flex-wrap:wrap}.tierChoices>span,#tierRule{color:#d6d1ca;font-size:13px}#tiers{gap:3px;padding:3px;border:1px solid #63666e;border-radius:6px}
+#tiers button{background:transparent;color:#dad6d3;border:0;border-radius:3px;padding:5px 14px;font-size:14px}#tiers button[aria-pressed=true]{color:#332b2c;background:#edb59e;font-weight:700}#tiers button:hover{box-shadow:inset 0 0 0 1px #ccaa9e}
+@media(max-width:610px){.difficultyBar{margin-top:10px;gap:5px}.difficultyBar #tierRule{width:100%;font-size:12px}}
+.caseBanner{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,31%);gap:20px;align-items:center;padding:clamp(19px,4vh,38px) 0}
+#fileNo{color:#f1aa91;font-size:13px;letter-spacing:.12em;margin:0 0 7px}
+#caseName{font:600 clamp(32px,5vw,58px)/1.15 "STZhongsong","SimSun",serif;margin:0;color:#fff1d6;letter-spacing:.04em}
+#premise{max-width:46em;margin:10px 0 0;color:#d0cfc8;font-size:15px;line-height:1.65}
+#vignette{display:block;width:100%;aspect-ratio:296/128;border:1px solid #81878a;border-radius:3px;background:#697f83}
+.reading{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(245px,1fr);gap:clamp(14px,2.1vw,27px);align-items:start}
+.sectionTitle{display:flex;align-items:baseline;justify-content:space-between;gap:8px;border-bottom:1px solid #8a8b8d;padding-bottom:9px}
+.hearing h2:not(#caseName){font-size:19px;margin:0;font-weight:650;letter-spacing:.045em}
+.sectionTitle span{font-size:12px;color:#cccac3}.sources .sectionTitle span{color:#a9d6c5}
+#statements{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.speaker{display:flex;flex-direction:column;gap:14px;align-items:stretch;position:relative;min-height:127px;padding:12px 14px 17px;color:#293433;background:#e9e4d1;border:1px solid #c1bbaa;border-radius:4px;text-align:left;box-shadow:0 4px 10px #14182432}
+.speaker:hover:enabled{background:#fff2d8;border-color:#f2b28e;transform:translateY(-1px)}
+.speaker:focus-visible,.solution button:focus-visible{outline:3px solid #ffb28f;outline-offset:3px}
+.speaker:disabled{opacity:1}.speaker.eliminated{background:#c3cbbf}.speaker.liar{background:#f3bfaa;border-color:#f9a68a}
+.person{display:flex;align-items:center;gap:9px}.initial{flex:none;display:grid;place-items:center;width:31px;height:31px;color:#f9efd8;background:var(--voice);border-radius:50%;font-family:"STZhongsong","SimSun",serif;font-weight:600;font-size:16px}
+.personName{font:700 17px/1 Consolas,monospace}.personRole{font-size:13px;color:#47564f;line-height:1.4}
+.mark{margin-left:auto;font-size:11px;color:#515f52}.liar .mark{color:#7b311e;font-weight:bold}
+.words{font:500 17px/1.5 "STZhongsong","SimSun",serif;color:#253232}
+.record{display:grid;grid-template-columns:24px 1fr;gap:8px;margin:0;padding:13px 0;border-bottom:1px solid #767b7b66}
+.recordNum{color:#a8cabc;font:14px/1.5 Consolas,monospace}.record h3{font-size:14px;margin:0 0 3px;color:#d4e4d3}.record p{margin:0;color:#d2d4d1;font-size:14px;line-height:1.6}
+#feedback,#saveWarning{font-size:14px;color:#ffcb97;margin:12px 0}.hearing p:empty{display:none}
+.solution{margin-top:18px;border:1px solid #82938b;border-left:4px solid #b0d7be;border-radius:4px;background:#2c3c3e;padding:15px 18px;display:flex;align-items:center;gap:20px;justify-content:space-between}
+.solution p{margin:6px 0 0;color:#dce2d8;font-size:14px}.solution #order{color:#b5d8c4}.solution #reward{color:#ffcca7}
+.solution button{flex:none;background:#efb29a;color:#362e32;font-weight:650;border:0;border-radius:4px;padding:9px 16px}
+#order{white-space:pre-line}
+@media(max-width:760px){.reading{grid-template-columns:minmax(0,1.5fr) minmax(190px,1fr);gap:13px}.speaker{min-height:118px;padding:10px}.words{font-size:15px}.caseBanner{gap:12px}.hearing{padding-inline:14px}.sectionTitle{flex-wrap:wrap}}
+@media(max-width:610px){.hearing .gameHeader{min-height:46px}.caseBanner{grid-template-columns:minmax(0,1fr) 86px;padding:18px 0 13px;gap:6px}.caseBanner>div{display:contents}#fileNo{grid-column:1;grid-row:1;margin:0;font-size:11px}#caseName{grid-column:1;grid-row:2;font-size:28px}#premise{grid-column:1/-1;grid-row:3;font-size:13px;margin:4px 0}#vignette{grid-column:2;grid-row:1/3}.reading{grid-template-columns:1fr;gap:14px}#statements{gap:7px;margin-top:8px}.speaker{min-height:96px;gap:8px;padding:9px}.person{gap:6px}.personRole,.mark{font-size:10px}.initial{width:26px;height:26px}.hearing h2:not(#caseName){font-size:16px}.record{padding:7px 0}.record p{font-size:13px}.solution{align-items:flex-start;flex-direction:column;gap:8px}.sectionTitle{padding-bottom:5px}}
+

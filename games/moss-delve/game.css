@@ -1,0 +1,41 @@
+body[data-mode="Delve"]{--gold:#edcf92;--aqua:#a7d2ae;--edge:#526358;--muted:#b7c3b3;background:radial-gradient(ellipse at 12% 8%,#2d4037,transparent 67%),#172423;color:#eef0df}
+body[data-mode="Delve"]:before{opacity:.35}
+.delve{position:relative;margin:auto;max-width:1110px;padding:0 clamp(14px,4vw,50px) 28px}
+.gameHeader{min-height:52px;font-size:14px}.gameHeader .quiet,.mast .quiet{font-size:13px}
+.mast,.mapHead,.packHead,.encHead,.vitals>div>div{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mast{margin:20px 0}.mast h1{color:#f6e9c3;font:600 clamp(36px,4.6vw,53px)/1.15 "STZhongsong","SimSun",serif;letter-spacing:.08em}
+.mast p{color:#c0c9b7;margin:6px 0 0;font-size:14px}.mast button{flex:none}
+.expedition{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(235px,.85fr);gap:14px;align-items:stretch}
+.mapPanel,.encounter,.pack{background:#24312e;border:1px solid #506152;border-radius:9px;overflow:hidden;box-shadow:0 10px 25px #0d19182b}
+.mapHead,.packHead{padding:10px 15px;background:#303b30;border-bottom:1px solid #516051}
+h2,h3{margin:0}.mapHead h2,.packHead h2{font-size:17px;color:#e3e4c9}
+.mapHead span,.packHead span{color:#deca97;font-size:13px}
+.mapWrap{position:relative;isolation:isolate;background:#152321}
+#mapCanvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+#roomMap{position:absolute;inset:0;display:grid;grid-template:repeat(3,1fr)/repeat(4,1fr)}
+.roomTile{position:relative;display:flex;justify-content:center;align-items:flex-end;min-width:0;background:transparent;border:0;padding:0 0 8%;color:#e2e3c8;border-radius:8px}
+.roomTile span{font:600 clamp(10px,1.1vw,13px)/1.3 "Microsoft YaHei",sans-serif;text-shadow:0 1px 3px #17211a;background:#1b2924ed;padding:1px 5px;border-radius:2px}
+.roomTile:disabled{opacity:1}.roomTile.unknown{visibility:hidden}.roomTile.remote span{color:#9ea796}.roomTile.here span{color:#ffde98}
+.roomTile:enabled:hover{background:#dfde8b16}.roomTile:focus-visible{outline-offset:-4px}
+.mapFoot{font-size:12px;color:#b4c2af;margin:0;padding:8px 13px;background:#20302b}
+.vitals{display:grid;grid-template-columns:1fr .8fr auto;gap:15px;padding:12px 15px;border-top:1px solid #49594c}.vitals b,.vitals span{font-size:13px}.vitals span{font-variant-numeric:tabular-nums;color:#d9deca}
+progress{height:6px;width:100%;display:block;border:0;border-radius:4px;overflow:hidden;margin-top:5px;appearance:none;background:#3f4c45}
+progress::-webkit-progress-bar{background:#3f4c45}progress::-webkit-progress-value{background:var(--bar,#d99a82)}progress::-moz-progress-bar{background:var(--bar,#d99a82)}
+#enBar{--bar:#b5b2dc}.level{display:grid;color:#ebcf92}
+.encounter{padding:15px;display:flex;flex-direction:column;align-items:stretch}
+.encHead{justify-content:start;gap:13px}.encHead canvas{width:66px;height:58px;background:#1a2928;border:1px solid #536158;border-radius:4px;image-rendering:pixelated}
+.encHead small{color:#d5c18d;font-size:12px}.encHead h2{font:600 24px/1.4 "STZhongsong","SimSun",serif}
+#detail,.gear p{font-size:13px;color:#c5cebd;line-height:1.6}#detail{margin:12px 0}#enemyGauge{margin-bottom:11px;font-size:12px;color:#f0c6a9}
+#choices{display:grid;gap:5px}
+#choices button,.gearButtons button{border-radius:4px;border:1px solid #61735e;padding:6px 9px;background:#314038;color:#f3ebd1;text-align:left;font-size:13px}
+#choices button{display:flex;align-items:baseline;justify-content:space-between;gap:7px}
+#choices small{color:#bdc7b6;font-size:11px}#choices button:enabled:hover,.gearButtons button:enabled:hover{background:#405449;border-color:#d4c594}
+#choices button.primary{background:#e3c689;color:#273329;border-color:#eedba5;font-weight:700}
+#choices button.primary small{color:#465340}
+.journal{margin:auto 0 0;padding-top:14px;color:#e4d5ae;line-height:1.65;font-size:13px}.journal:before{content:"";display:block;border-top:1px solid #4a594c;margin-bottom:9px}
+.pack{margin-top:14px}.packHead{padding-block:7px}.packBody{display:grid;grid-template-columns:1fr 1fr}
+.gear{padding:10px 15px}.gear+.gear{border-left:1px solid #4c5c50}.gear h3{font-size:13px;color:#d9d7bb;margin:0 0 5px}.gear p{margin:6px 0}
+.gearButtons{display:flex;flex-wrap:wrap;gap:5px}.gearButtons [aria-pressed=true]{border-color:#d7c48b;color:#ffdf98}
+.gear .quiet{font-size:12px;padding:4px 8px}
+@media(max-width:760px){.delve{max-width:610px}.expedition{grid-template-columns:1fr}.encounter{padding:12px}.encHead canvas{width:50px;height:44px}.encHead h2{font-size:22px}.mast{margin:14px 0}.mast p{font-size:12px}#choices{grid-template-columns:repeat(2,minmax(0,1fr))}#choices button{display:grid;gap:1px}.journal{padding-top:7px}}
+@media(max-width:460px){.delve{padding-inline:10px}.mapHead,.vitals,.gear{padding-inline:9px}.vitals{gap:8px}.packBody{grid-template-columns:1fr}.gear+.gear{border-left:0;border-top:1px solid #4c5c50}.roomTile span{font-size:10px}.expedition{gap:8px}.gameHeader{min-height:46px}.pack{margin-top:8px}}

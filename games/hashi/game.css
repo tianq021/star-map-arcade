@@ -1,0 +1,8 @@
+[data-mode="Bridges"]{--accent:#98d5ef;--board-border:#3b6075;--guide-line:#56839b66}
+#edgeBoard{background-color:#172e40;background-image:radial-gradient(ellipse at 40% 80%,#294e5c,transparent 70%),repeating-linear-gradient(-16deg,transparent 0 17px,#a6d7e509 18px,transparent 19px)}
+.island{width:calc(var(--unit)*.73);height:calc(var(--unit)*.73);border-radius:50%;display:grid;place-items:center;padding:0;background:#c1d4bb;color:#263b3e;border:2px solid #739c92;font:700 clamp(13px,5cqw,30px)/1 Georgia,serif;box-shadow:0 2px 0 1px #0d2738}
+.island.met{background:#89b7bb}.island.over{background:#f1a896}
+.island.available{outline:2px dashed #a8dce5;outline-offset:1px}
+.island[aria-pressed="true"]{background:#ffdea1;border-color:#f4bd6b}
+.lane.across[data-lines="2"]:before{height:7px;background:transparent;border-block:2px solid currentColor}
+.lane.down[data-lines="2"]:before{width:7px;background:transparent;border-inline:2px solid currentColor}

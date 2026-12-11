@@ -39,3 +39,12 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 .lobbyNav{display:flex;align-items:center;gap:8px}.lobbyNav a{color:var(--aqua);text-decoration:none;font-size:14px}
 
 .starCard{--card-accent:#f3c98a}.akariCard{--card-accent:#ffe199}.laserCard{--card-accent:#f5a999}
+.cipherCard{--card-accent:#e7d6aa}
+.beaconCard{--card-accent:#f5c76b}
+.paperCard{--card-accent:#dfb789}
+.witnessCard{--card-accent:#eca997}
+.knockCard{--card-accent:#abd3a5}
+.echoCard{--card-accent:#ecd199}
+.loopCard{--card-accent:#a7e7c6}.bridgesCard{--card-accent:#98d5ef}
+.forgeCard{--card-accent:#ffbc83}
+.delveCard{--card-accent:#d3d69a}

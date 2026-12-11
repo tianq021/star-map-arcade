@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101a24">
 <title>星图接线 · 星图游艺室</title>
-<link rel="stylesheet" href="shared/styles/base.css">
-<link rel="stylesheet" href="shared/styles/site.css">
-<link rel="stylesheet" href="games/circuit/game.css">
+<link rel="stylesheet" href="../shared/styles/base.css">
+<link rel="stylesheet" href="../shared/styles/site.css">
+<link rel="stylesheet" href="../games/circuit/game.css">
 </head>
 <body data-mode="Circuit"><main class="wrap">
-<header class="gameHeader"><nav aria-label="当前位置"><a class="homeLink" href="index.html"><span class="emblem" aria-hidden="true"></span>游戏大厅</a><span class="crumb">/</span><h1>星图接线</h1></nav><button type="button" id="help" class="quiet">玩法与存档</button></header>
+<header class="gameHeader"><nav aria-label="当前位置"><a class="homeLink" href="../index.html"><span class="emblem" aria-hidden="true"></span>游戏大厅</a><span class="crumb">/</span><h1>星图接线</h1></nav><button type="button" id="help" class="quiet">玩法与存档</button></header>
 <div class="layout"><section class="copy"><h2 id="name"></h2><p class="guide" id="guide"></p><nav id="levels" class="levels" aria-label="选择星图"></nav>
 <form id="chartForm" class="roam" hidden><label>星域<select id="sector"></select></label><label>图号<input id="chartId" type="number" min="1" max="2147483647" step="1" required></label><button class="quiet">进入</button></form>
 <section class="pilot" aria-label="玩家进度"><div class="row"><b id="rank"></b><span id="total"></span></div><progress id="xpBar" value="0" max="40" aria-label="本级经验"></progress><small id="xpText"></small></section><small id="saveWarning" role="status"></small></section>
@@ -19,12 +19,12 @@
 <div class="boardWrap"><div class="puzzleFrame" id="frame"><div id="colClues" hidden></div><div id="rowClues" hidden></div><div class="board" id="board" role="group" aria-label="游戏棋盘"></div></div><div class="burst" id="burst" aria-hidden="true"></div></div>
 <div class="actions"><button class="quiet" id="undo">撤销</button><button class="quiet" id="hint">提示</button><button class="quiet" id="reset">重来</button><span class="moves" id="moves"></span></div>
 <div class="notice" id="notice" role="status"></div><small id="personal"></small></section></div></main>
-<script src="shared/catalog.js"></script>
-<script src="shared/core.js"></script>
-<script src="games/circuit/puzzle.js"></script>
-<script src="shared/profile.js"></script>
-<script src="shared/settings.js"></script>
-<script src="shared/backup-client.js"></script>
-<script src="games/circuit/view.js"></script>
-<script src="shared/grid-play.js"></script>
+<script src="../shared/catalog.js"></script>
+<script src="../shared/core.js"></script>
+<script src="../games/circuit/puzzle.js"></script>
+<script src="../shared/profile.js"></script>
+<script src="../shared/settings.js"></script>
+<script src="../shared/backup-client.js"></script>
+<script src="../games/circuit/view.js"></script>
+<script src="../shared/grid-play.js"></script>
 </body></html>

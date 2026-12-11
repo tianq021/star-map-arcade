@@ -1,6 +1,6 @@
 # 星图游艺室
 
-八款可离线游玩的 HTML 益智游戏。大厅提供每日挑战、收藏和续玩，所有游戏共享等级、积分与存档。
+十八款可离线游玩的 HTML 小游戏。大厅提供每日挑战、收藏和续玩，所有游戏共享等级、积分与存档。
 
 ## 运行
 
@@ -34,24 +34,34 @@ Windows 常驻还使用 Python 3.8+ 的 pythonw。以下 PowerShell 命令在项
 | 位置 | 内容 |
 | --- | --- |
 | [index.html](index.html)、[lobby/](lobby/) | 大厅页面、游戏卡片、收藏、每日挑战和封面动画 |
-| [星之战.html](星之战.html)、[games/star-battle/](games/star-battle/) | 星之战 |
-| [点灯.html](点灯.html)、[games/akari/](games/akari/) | 点灯 |
-| [激光反射.html](激光反射.html)、[games/laser/](games/laser/) | 激光反射 |
-| [接通星图.html](接通星图.html)、[games/circuit/](games/circuit/) | 星图接线 |
-| [十字翻灯.html](十字翻灯.html)、[games/lights/](games/lights/) | 十字翻灯 |
-| [方格数织.html](方格数织.html)、[games/nonogram/](games/nonogram/) | 方格数织 |
-| [色码破译.html](色码破译.html)、[games/codebreaker/](games/codebreaker/) | 色码破译 |
-| [数字连线.html](数字连线.html)、[games/number-route/](games/number-route/) | 数字连线 |
+| [苔灯地牢.html](pages/苔灯地牢.html)、[games/moss-delve/](games/moss-delve/) | 四层随机地牢，探路寻钥、回合战斗、双武器进化与遗物搭配 |
+| [星铸斗场.html](pages/星铸斗场.html)、[games/starforge/](games/starforge/) | 六关回合制机甲战，机库换装、武器锻造、技能解锁与双路线进化 |
+| [谁在说谎.html](pages/谁在说谎.html)、[games/witness/](games/witness/) | 三档难度各四案，核对 A、B、C、D 的口供、复合陈述或两轮换位，指认唯一说谎者 |
+| [纸上不在场.html](pages/纸上不在场.html)、[games/paper-alibi/](games/paper-alibi/) | 画廊纸证物叠印、三组发现与双时间线结案 |
+| [守住最后一盏灯.html](pages/守住最后一盏灯.html)、[games/beacon/](games/beacon/) | 五潮雾岬塔防，手动转灯、三岸余电和潮间补给 |
+| [线外回响.html](pages/线外回响.html)、[games/echo/](games/echo/) | 五章因果星座、遗留物回改、残影与三个可收集结局 |
+| [第三次敲门.html](pages/第三次敲门.html)、[games/third-knock/](games/third-knock/) | 白榆站悬疑案件，双轨校时、录音取证与终场回录 |
+| [星港密电.html](pages/星港密电.html)、[games/cipher/](games/cipher/) | 对照监听记录破译符号，译出星港航线 |
+| [数回.html](pages/数回.html)、[games/slitherlink/](games/slitherlink/) | 沿格点画一个闭环，使每格周围的线数与数字吻合 |
+| [数桥.html](pages/数桥.html)、[games/hashi/](games/hashi/) | 用单桥和双桥连接数字岛屿，配齐桥数并连通全岛 |
+| [星之战.html](pages/星之战.html)、[games/star-battle/](games/star-battle/) | 星之战 |
+| [点灯.html](pages/点灯.html)、[games/akari/](games/akari/) | 点灯 |
+| [激光反射.html](pages/激光反射.html)、[games/laser/](games/laser/) | 激光反射 |
+| [接通星图.html](pages/接通星图.html)、[games/circuit/](games/circuit/) | 星图接线 |
+| [十字翻灯.html](pages/十字翻灯.html)、[games/lights/](games/lights/) | 十字翻灯 |
+| [方格数织.html](pages/方格数织.html)、[games/nonogram/](games/nonogram/) | 方格数织 |
+| [色码破译.html](pages/色码破译.html)、[games/codebreaker/](games/codebreaker/) | 色码破译 |
+| [数字连线.html](pages/数字连线.html)、[games/number-route/](games/number-route/) | 数字连线 |
 | [shared/](shared/) | 游戏目录、关卡编号、界面公共部分、存档与计分 |
 | [后台.html](后台.html)、[admin/](admin/)、[server/](server/) | 本机管理页面、存档 API 和 SQLite 后端 |
 | [tests/](tests/) | 模块路径、页面资源、旧书签和历史图号的回归测试 |
 
-大厅与八个独立游戏页面集中在项目根目录。可以双击大厅选择游戏，也可以直接打开某个中文 HTML 文件。每个游戏模块中的 `puzzle.js` 定义规则，`view.js` 负责界面行为，`game.css` 管理专属样式。
+双击根目录的大厅入口 `index.html` 可以选择游戏，也可以直接打开 [pages/](pages/) 中的中文 HTML 文件。本机服务会把旧的游戏书签转到新地址，离线文件书签需更新到 `pages/`。每个游戏模块中的 `puzzle.js` 定义规则，`view.js` 负责界面行为，`game.css` 管理专属样式。
 
 ## 新增游戏
 
-1. 在根目录创建新游戏的 HTML 页面，在 `games/` 创建对应的模块目录。棋盘类游戏可以参考 [十字翻灯](games/lights/)，自定义交互可以参考 [色码破译](games/codebreaker/)。
-2. 在 [shared/catalog.js](shared/catalog.js) 注册模式 ID、HTML 文件名、模块目录名、文案和起始图号。新增模式使用独立的小写字母图号前缀和种子标识。旧模式的这些值决定已有存档还原出的题目。
+1. 在 `pages/` 创建新游戏的 HTML 页面，在 `games/` 创建对应的模块目录。棋盘类游戏可以参考 [十字翻灯](games/lights/)，自定义交互可以参考 [色码破译](games/codebreaker/)。
+2. 在 [shared/catalog.js](shared/catalog.js) 注册模式 ID、相对项目根目录的页面路径、模块目录名、文案和起始图号。新增模式使用独立的小写字母图号前缀和种子标识。旧模式的这些值决定已有存档还原出的题目。
 3. 按玩法在 [shared/catalog.js](shared/catalog.js) 接入前后端共用的局面校验。棋盘操作和通关结算可复用 [grid-play.js](shared/grid-play.js) 或 [round-play.js](shared/round-play.js)。
 4. 在 [lobby/covers.js](lobby/covers.js) 注册封面。要加入每日轮换，在 [lobby/lobby.js](lobby/lobby.js) 更新轮换表。
 5. 运行 `npm test`，再从大厅进入新游戏，验证操作、刷新续玩和返回大厅。

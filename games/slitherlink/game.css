@@ -1,0 +1,10 @@
+[data-mode="Loop"]{--accent:#a7e7c6;--board-border:#53645e;--guide-line:#455950}
+#edgeBoard{background:linear-gradient(140deg,#20342e,#172823)}
+.loopDot,.loopClue{pointer-events:none}
+.loopDot{width:6px;height:6px;border-radius:50%;background:#b6c4b5;z-index:1}
+.loopClue{font:600 clamp(14px,5cqw,27px)/1 Georgia,serif;color:#fae8c0}
+.loopClue.met{color:#9aaa99}.loopClue.over{color:#ffac94}.loopDot.over{background:#ff937e}
+.lane:enabled:hover{background:#a7e7c619}
+.lane[data-lines="2"]:after{position:absolute;content:"×";color:#c5ac94;font:600 17px/1 Georgia,serif}
+.placementTools{display:flex;gap:6px;margin-bottom:9px}.placementTools button{font-size:13px}
+.placementTools [aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}

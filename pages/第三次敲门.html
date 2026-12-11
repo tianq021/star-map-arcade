@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#16221e"><title>第三次敲门 · 星图游艺室</title>
+  <link rel="stylesheet" href="../shared/styles/base.css"><link rel="stylesheet" href="../shared/styles/site.css">
+  <link rel="stylesheet" href="../games/third-knock/game.css">
+</head>
+<body data-mode="Knock">
+<main class="desk">
+  <header class="gameHeader"><nav aria-label="当前位置"><a class="homeLink" href="../index.html"><span class="emblem" aria-hidden="true"></span>游戏大厅</a><span class="crumb">/</span><h1>第三次敲门</h1></nav><button id="help" class="quiet">玩法与存档</button></header>
+  <section class="brief"><div><p class="caseLabel" id="chapter"></p><h2 id="chapterTitle"></h2><p id="lead"></p></div><aside class="logbook"><h3>夜班手记</h3><p id="note"></p></aside></section>
+  <section id="bench" aria-label="双轨监听台">
+    <div class="scope">
+      <div class="scopeHead"><h3>双轨监听台</h3><span id="alignment"></span></div>
+      <canvas id="wave" width="960" height="92" role="img" aria-label="两轨录音的波形、同步点和截取范围"></canvas>
+      <p>选中片段可试听、校时或截取。把两轨中同时发生的声音设为同步点，也可以将一个片段拖到另一轨的对应片段。</p>
+    </div>
+    <div id="tracks"></div>
+    <section class="dossier"><h3 id="question"></h3><div id="choices" role="group" aria-labelledby="question"></div>
+      <div class="actions"><button class="next" id="submit">提交证据与判断</button><button class="quiet" id="hint">调查提示</button></div>
+      <p id="tip" hidden></p></section>
+  </section>
+  <section id="result" class="dossier" hidden><h3 id="resultTitle"></h3><p id="finding"></p>
+    <div class="actions"><button class="next" id="advance"></button><button class="quiet" id="replay" hidden>回听录下的电话</button><a id="exitCase" class="homeLink" href="../index.html" hidden>返回大厅 →</a></div>
+  </section>
+  <p id="feedback" role="status"></p><small id="saveWarning" role="status"></small>
+</main>
+<template id="trackTemplate"><section class="track">
+  <h3 class="trackName"></h3><div class="clips"></div>
+  <p class="transcript"></p>
+  <div class="tapeControls"><button class="quiet play">▶ 试听</button><button class="quiet sync">设为同步点</button><button class="quiet cut">截取片段</button></div>
+  <p class="selection"></p>
+  <fieldset class="trim" hidden><legend>剪辑证据</legend><label>入点 <input class="inPoint" type="number" step="0.1" min="0"> 秒</label>
+    <label>出点 <input class="outPoint" type="number" step="0.1" min="0"> 秒</label></fieldset>
+</section></template>
+<script src="../shared/catalog.js"></script><script src="../shared/core.js"></script>
+<script src="../games/circuit/puzzle.js"></script><script src="../games/third-knock/puzzle.js"></script>
+<script src="../shared/profile.js"></script><script src="../shared/settings.js"></script><script src="../shared/backup-client.js"></script>
+<script src="../games/third-knock/peaks.js"></script><script src="../games/third-knock/view.js"></script>
+</body></html>

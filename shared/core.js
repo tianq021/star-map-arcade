@@ -11,6 +11,14 @@ const reduced=matchMedia("(prefers-reduced-motion: reduce)");
 function random(seed){
   return ()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296;};
 }
+function shuffled(items, rng) {
+  const result = [...items];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
 function neighbor(index,dir,n){
   if(dir===0)return index>=n?index-n:-1;
   if(dir===1)return index%n<n-1?index+1:-1;

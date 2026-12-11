@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a24">
+  <title>星港密电 · 星图游艺室</title>
+  <link rel="stylesheet" href="../shared/styles/base.css">
+  <link rel="stylesheet" href="../shared/styles/site.css">
+  <link rel="stylesheet" href="../games/cipher/game.css">
+</head>
+<body class="extraGame" data-mode="Cipher">
+<main class="wrap">
+  <header class="gameHeader">
+    <nav aria-label="当前位置"><a class="homeLink" href="../index.html"><span class="emblem" aria-hidden="true"></span>游戏大厅</a><span class="crumb">/</span><h1>星港密电</h1></nav>
+    <button id="help" class="quiet">玩法与存档</button>
+  </header>
+  <div class="layout">
+    <section class="copy">
+      <h2 id="name">星港密电</h2>
+      <p class="guide" id="guide"></p>
+      <form id="chartForm" class="roam">
+        <label>星域<select id="sector"></select></label>
+        <label>图号<input id="chartId" type="number" min="1" max="2147483647" step="1" required></label>
+        <button class="quiet">进入</button>
+      </form>
+      <section class="pilot" aria-label="玩家进度">
+        <div class="row"><b id="rank"></b><span id="total"></span></div>
+        <progress id="xpBar" value="0" max="40" aria-label="本级经验"></progress><small id="xpText"></small>
+      </section>
+      <small id="saveWarning" role="status"></small>
+    </section>
+    <section class="panel" aria-label="电文译码台">
+      <div class="cipherSheet">
+        <table>
+          <caption>监听记录</caption>
+          <thead><tr><th scope="col">编号</th><th scope="col">收到的符号</th><th scope="col">辨认出的星港</th></tr></thead>
+          <tbody id="records"></tbody>
+        </table>
+      </div>
+      <div class="cipherHeading"><h2 id="routeTitle">译出停靠顺序</h2><small id="count"></small></div>
+      <div class="cipherRoute" id="itinerary" role="group" aria-labelledby="routeTitle"></div>
+      <h3 id="portPrompt" aria-live="polite"></h3>
+      <div class="cipherPorts" id="portList" role="group" aria-labelledby="portPrompt"></div>
+      <div class="actions"><button class="quiet" id="hint">提示</button><button class="quiet" id="reset">重来</button><span class="moves" id="moves"></span></div>
+      <div class="notice" id="notice" role="status"></div><small id="personal"></small>
+    </section>
+  </div>
+</main>
+<script src="../shared/catalog.js"></script>
+<script src="../shared/core.js"></script>
+<script src="../games/circuit/puzzle.js"></script>
+<script src="../games/cipher/puzzle.js"></script>
+<script src="../shared/profile.js"></script>
+<script src="../shared/settings.js"></script>
+<script src="../shared/backup-client.js"></script>
+<script src="../games/cipher/view.js"></script>
+<script src="../shared/round-play.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+body[data-mode="Laser"]{--accent:#f5a999}
+.puzzleCell{background:#172b39;border-color:#374958;color:#a7bfd0}.puzzleCell.mirror{background:#2a3c4c;color:#e4e8fc}.puzzleCell.wall{color:#718392;background:#25303b}
+.puzzleCell span{z-index:1;line-height:1;text-shadow:0 1px 3px #14222f}.puzzleCell.energized span{color:#ffddaf}
+.beam{position:absolute;opacity:0;background:#ff9e83;box-shadow:0 0 6px #f88e78;pointer-events:none;transition:opacity .15s}
+.beam.lit{opacity:1}.beam0,.beam2{left:calc(50% - 1px);width:2px;height:calc(50% + 1px)}.beam0{top:-1px}.beam2{bottom:-1px}
+.beam1,.beam3{top:calc(50% - 1px);height:2px;width:calc(50% + 1px)}.beam1{right:-1px}.beam3{left:-1px}

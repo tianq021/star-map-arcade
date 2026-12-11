@@ -37,3 +37,5 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 @media(max-width:720px){.favorite{right:auto;left:6px;top:6px;width:30px;height:30px;font-size:21px}.daily{gap:10px;padding:11px}.dailyEmblem{font-size:32px}#dailyName{font-size:17px}#dailyState{display:block}.dailyLink{padding:5px 8px}.shelfTools{margin-top:17px}}
 
 .lobbyNav{display:flex;align-items:center;gap:8px}.lobbyNav a{color:var(--aqua);text-decoration:none;font-size:14px}
+
+.starCard{--card-accent:#f3c98a}.akariCard{--card-accent:#ffe199}.laserCard{--card-accent:#f5a999}

@@ -1,6 +1,6 @@
 # 星图游艺室
 
-五款可离线游玩的 HTML 益智游戏。大厅提供每日挑战、收藏和续玩，所有游戏共享等级、积分与存档。
+八款可离线游玩的 HTML 益智游戏。大厅提供每日挑战、收藏和续玩，所有游戏共享等级、积分与存档。
 
 ## 运行
 
@@ -34,6 +34,9 @@ Windows 常驻还使用 Python 3.8+ 的 pythonw。以下 PowerShell 命令在项
 | 位置 | 内容 |
 | --- | --- |
 | [index.html](index.html)、[lobby/](lobby/) | 大厅页面、游戏卡片、收藏、每日挑战和封面动画 |
+| [星之战.html](星之战.html)、[games/star-battle/](games/star-battle/) | 星之战 |
+| [点灯.html](点灯.html)、[games/akari/](games/akari/) | 点灯 |
+| [激光反射.html](激光反射.html)、[games/laser/](games/laser/) | 激光反射 |
 | [接通星图.html](接通星图.html)、[games/circuit/](games/circuit/) | 星图接线 |
 | [十字翻灯.html](十字翻灯.html)、[games/lights/](games/lights/) | 十字翻灯 |
 | [方格数织.html](方格数织.html)、[games/nonogram/](games/nonogram/) | 方格数织 |
@@ -43,7 +46,7 @@ Windows 常驻还使用 Python 3.8+ 的 pythonw。以下 PowerShell 命令在项
 | [后台.html](后台.html)、[admin/](admin/)、[server/](server/) | 本机管理页面、存档 API 和 SQLite 后端 |
 | [tests/](tests/) | 模块路径、页面资源、旧书签和历史图号的回归测试 |
 
-大厅与五个独立游戏页面集中在项目根目录。可以双击大厅选择游戏，也可以直接打开某个中文 HTML 文件。每个游戏模块中的 `puzzle.js` 定义规则，`view.js` 负责界面行为，`game.css` 管理专属样式。
+大厅与八个独立游戏页面集中在项目根目录。可以双击大厅选择游戏，也可以直接打开某个中文 HTML 文件。每个游戏模块中的 `puzzle.js` 定义规则，`view.js` 负责界面行为，`game.css` 管理专属样式。
 
 ## 新增游戏
 

@@ -5,8 +5,11 @@ const dayFormat=new Intl.DateTimeFormat("zh-CN",{timeZone:"Asia/Shanghai",year:"
 function dailyChallenge(date=new Date()){
   const parts=Object.fromEntries(dayFormat.formatToParts(date).map(({type,value})=>[type,value]));
   const {year,month,day}=parts,dayNumber=Math.floor(Date.UTC(+year,+month-1,+day)/86400000);
-  const rotation=["Circuit","Lights","Picture","Code","Route"];
-  return {date:year+"-"+month+"-"+day,key:chartKey(0,Number(year+month+day),rotation[dayNumber%rotation.length])};
+  const launch=Date.UTC(2026,11,12)/86400000;
+  const rotation=dayNumber<launch?["Circuit","Lights","Picture","Code","Route"]:
+    ["Stars","Akari","Laser","Circuit","Lights","Picture","Code","Route"];
+  const dayIndex=dayNumber<launch?dayNumber:dayNumber-launch;
+  return {date:year+"-"+month+"-"+day,key:chartKey(0,Number(year+month+day),rotation[dayIndex%rotation.length])};
 }
 function renderDaily(){
   const daily=dailyChallenge(),spec=chartSpec(daily.key),best=profile.records[daily.key],started=profile.sessions[daily.key];

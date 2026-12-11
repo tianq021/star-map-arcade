@@ -2,6 +2,18 @@
 
 // Keep mode IDs, chart prefixes and seed tags stable across save versions.
 const games = {
+  Stars: {
+    name: "星之战", page: "星之战.html", folder: "star-battle", prefix: "s", seedTag: 5, firstChart: "s1-1",
+    cardClass: "starCard", description: "每行、每列、每个星区各留一颗星，相邻八格都要空开。"
+  },
+  Akari: {
+    name: "点灯", page: "点灯.html", folder: "akari", prefix: "a", seedTag: 6, firstChart: "a1-1",
+    cardClass: "akariCard", description: "绕开遮光墙摆放灯盏，同时满足墙上的数字，照亮每一个白格。"
+  },
+  Laser: {
+    name: "激光反射", page: "激光反射.html", folder: "laser", prefix: "l", seedTag: 7, firstChart: "l1-1",
+    cardClass: "laserCard", description: "转动斜镜，带着光束穿过全部晶片，再射入接收器。"
+  },
   Code: {
     name: "色码破译", page: "色码破译.html", folder: "codebreaker", prefix: "m", seedTag: 3, firstChart: "m1-1",
     cardClass: "codeCard", description: "对照每次猜测的正位与错位提示，推断藏起来的颜色序列。"
@@ -74,6 +86,11 @@ function validState(value,n,mode="Circuit"){
   if(!Array.isArray(value.turns)||value.turns.length!==n*n||
     !value.turns.every(integer)||!integer(value.moves)||!integer(value.hints??0)||
     !Array.isArray(value.history)||value.history.length>Math.min(256,value.moves))return false;
+  if(["Stars","Akari","Laser"].includes(mode)){
+    const largest=mode==="Laser"?1:2;
+    return value.turns.every(x=>x<=largest)&&value.history.every(action=>
+      integer(action)&&action<3*n*n&&action%3<=largest);
+  }
   if(mode==="Picture")return value.turns.every(x=>x<=2)&&value.history.every(i=>integer(i)&&i<3*n*n);
   const remaining=[...value.turns];
   for(const i of value.history){

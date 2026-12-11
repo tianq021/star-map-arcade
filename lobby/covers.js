@@ -81,7 +81,47 @@ function routeCover(ctx,t){
   });
   const v=t*.65%4,i=Math.floor(v),a=pts[i],b=pts[i+1],f=v-i;dot(ctx,a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,3,"#fff2c7");
 }
+function starsCover(ctx,t){
+  const regions=["AABB","ACBB","CCCD","CDDD"], colors={A:"#4a515f",B:"#5b454e",C:"#3b5554",D:"#51483a"};
+  const solution=[1,3,0,2];
+  ctx.rotate(-.07);
+  for(let r=0;r<4;r++)for(let c=0;c<4;c++){
+    const x=c*25-50,y=r*25-50,group=regions[r][c];
+    ctx.fillStyle=colors[group];ctx.fillRect(x+1,y+1,24,24);
+    ctx.fillStyle="#e5d7c0";ctx.font="8px Consolas";ctx.fillText(group,x+3,y+8);
+    if(c===solution[r]){
+      ctx.fillStyle="#ffda93";ctx.font="18px Segoe UI Symbol";ctx.globalAlpha=.85+.15*Math.sin(t+r);
+      ctx.fillText("★",x+4,y+20);ctx.globalAlpha=1;
+    }
+  }
+}
+function akariCover(ctx,t){
+  const plan=["..X..","*.1..",".0..*","..*X.","X...1"];
+  const lamps=[[0,1],[4,2],[2,3]],lit=new Set();
+  for(const [x,y] of lamps)for(const [dx,dy] of [[0,1],[0,-1],[1,0],[-1,0]]){
+    let c=x,r=y;
+    while(plan[r]?.[c] && ".*".includes(plan[r][c])){lit.add(r*5+c);c+=dx;r+=dy;}
+  }
+  for(let r=0;r<5;r++)for(let c=0;c<5;c++){
+    const x=c*20-50,y=r*20-50,v=plan[r][c];
+    ctx.fillStyle=lit.has(r*5+c)?"#796640":v==="."?"#394952":"#212d37";ctx.fillRect(x,y,19,19);
+    if(v==="*"){ctx.shadowColor="#ffce83";ctx.shadowBlur=6+3*Math.sin(t*2);dot(ctx,x+9,y+9,4.8,"#ffe4a1");ctx.shadowBlur=0;}
+    else if(v==="0"||v==="1"){ctx.fillStyle="#e0d6ad";ctx.font="bold 13px Consolas";ctx.fillText(v,x+5,y+14);}
+  }
+}
+function laserCover(ctx,t){
+  const points=[[-91,27],[-44,27],[-44,-28],[48,-28],[48,32],[91,32]];
+  ctx.lineJoin="round";line(ctx,points,"#ff9e82",2.3);
+  points.slice(1,-1).forEach(([x,y],i)=>{const sign=i<2?-1:1;line(ctx,[[x-7,y-sign*7],[x+7,y+sign*7]],"#dbe6fe",3.5);});
+  line(ctx,[[-4,-36],[3,-28],[-4,-20],[-11,-28],[-4,-36]],"#ffe7ad",1.8);
+  const v=t*.8%5,i=Math.floor(v),f=v-i,a=points[i],b=points[i+1];
+  dot(ctx,a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,3.5,"#fff0cb");
+  dot(ctx,-91,27,4,"#ffd9aa");ctx.beginPath();ctx.arc(91,32,7,0,Math.PI*2);ctx.strokeStyle="#f2d4cd";ctx.stroke();
+}
 const illustrations={
+  Stars:{draw:starsCover,center:"#4e4653",edge:"#232936"},
+  Akari:{draw:akariCover,center:"#514835",edge:"#272b37"},
+  Laser:{draw:laserCover,center:"#513b43",edge:"#222c3c"},
   Code:{draw:codeCover,center:"#5b4247",edge:"#2a2935"},
   Route:{draw:routeCover,center:"#2d4d65",edge:"#182b3b"},
   Circuit:{draw:circuitCover,center:"#22464b",edge:"#13242f"},

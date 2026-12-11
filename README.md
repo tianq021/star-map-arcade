@@ -52,7 +52,7 @@ Windows 常驻还使用 Python 3.8+ 的 pythonw。以下 PowerShell 命令在项
 | [方格数织.html](pages/方格数织.html)、[games/nonogram/](games/nonogram/) | 方格数织 |
 | [色码破译.html](pages/色码破译.html)、[games/codebreaker/](games/codebreaker/) | 色码破译 |
 | [数字连线.html](pages/数字连线.html)、[games/number-route/](games/number-route/) | 数字连线 |
-| [shared/](shared/) | 游戏目录、关卡编号、界面公共部分、存档与计分 |
+| [shared/](shared/) | 游戏目录、关卡编号、界面公共部分、存档与计分、封面插画与游戏页背景 |
 | [后台.html](后台.html)、[admin/](admin/)、[server/](server/) | 本机管理页面、存档 API 和 SQLite 后端 |
 | [tests/](tests/) | 模块路径、页面资源、旧书签和历史图号的回归测试 |
 
@@ -67,3 +67,9 @@ Windows 常驻还使用 Python 3.8+ 的 pythonw。以下 PowerShell 命令在项
 5. 运行 `npm test`，再从大厅进入新游戏，验证操作、刷新续玩和返回大厅。
 
 经典接线规则也用于换算最早一版存档的通关成绩，因此大厅和各游戏入口会在载入存档前加载接线规则。
+
+## 背景与调试
+
+- 每个游戏页的整页背景由 [shared/backdrop.js](shared/backdrop.js) 绘制，素材是 [shared/illustrations.js](shared/illustrations.js) 里与大厅卡片同一份的封面插画。动画跟随「存档与设置 → 动画」，关闭后只保留静止画面。
+- 调试后门由 [shared/debug.js](shared/debug.js) 提供，每个游戏页都有。控制台里可用 `__arcade.info()`、`__arcade.snapshot()`、`__arcade.solution()`、`__arcade.next()`、`__arcade.solve()` 读取当前局面（含答案），`__arcade.help()` 查看全部用法；`solve()` 只对棋盘类玩法生效。
+

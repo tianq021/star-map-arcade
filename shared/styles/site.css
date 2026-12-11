@@ -48,3 +48,8 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 .loopCard{--card-accent:#a7e7c6}.bridgesCard{--card-accent:#98d5ef}
 .forgeCard{--card-accent:#ffbc83}
 .delveCard{--card-accent:#d3d69a}
+
+/* 游戏页背景（shared/backdrop.js）：整页插画底图 + 暗角，内容始终压在上层 */
+html.backdrop{background:var(--bg)}
+html.backdrop body{background:transparent}
+#backdrop{position:fixed;inset:0;display:block;pointer-events:none;z-index:-1}

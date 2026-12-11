@@ -325,6 +325,10 @@
         const run = R.run();
         if (run) data.run = plain(run, new Set(), 0);
         if (!data.solution) data.answers = answers();
+        if (family() === "grid") {
+          const board = R.map();
+          if (board && board.rows && board.cols) data.clues = { rows: plain(board.rows, new Set(), 0), cols: plain(board.cols, new Set(), 0) };
+        }
         body = JSON.stringify(data);
         if (body.length > 200000) {
           body = JSON.stringify({ client, url: get(() => location.href) || "", sent: Date.now(), info: info(), next: next(), solution: solution(), note: "局面数据过大，只上报概要" });
